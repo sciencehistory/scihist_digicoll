@@ -1,6 +1,10 @@
 # Handwriting transcription for longer works
 
-*Draft for discussion, November 2026.*
+*Draft for discussion, December 2026.*
+
+This is an outline of my approach to transcribing handwritten works longer than ten pages or so. Everything after this sentence was written by Claude.
+
+## Intro
 
 We use Google's Gemini model to make AI transcriptions of handwritten works. Today we can only do this for works of 10 pages or fewer. This document proposes how to extend it to much longer works. During a trial phase we would practice on works of 30 to 100 pages, and the long-term goal is books of up to about a thousand pages.
 
