@@ -8,7 +8,8 @@
   <% end %>
 
   <% component.with_body do %>
-    <div class="modal-body alert alert-<%= alert_type %>" role="alert">
+    <div class="modal-body alert alert-<%= alert_type %> modal-flush-alert" role="alert">
+      <%= bi_check_circle_fill_svg if alert_type.to_s == "success" %>
       <%= message %>
     </div>
   <% end %>
