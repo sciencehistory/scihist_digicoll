@@ -1,10 +1,12 @@
+<p style="margin-bottom: 8px">Your Science History Institute sign-in code is:</p>
+
+<%= render "sign_in_code", code: @sign_in_code %>
+
 <p>
-  Here's your sign-in link for Science History Institute oral histories.
   Sign in to see oral histories available to you and check on your requests.
+  Or sign in with one click:
 </p>
 
 <%= render "login_button", label: (@return_to ? "Sign in and continue" : "Sign in"), url: login_magic_link(return_to: @return_to) %>
-
-<%= render "sign_in_code", code: @sign_in_code %>
 
 <%= render "footer" %>
