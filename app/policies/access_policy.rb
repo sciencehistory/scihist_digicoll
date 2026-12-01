@@ -30,19 +30,9 @@ class AccessPolicy
 
       # Better than basic_internal, these guys can read all assets unpublished too.
       can :read, Asset
-
-      # redundant once feature-flag is removed in basic_internal
-      can :read, OralHistory::AiConversation
-      can :create, OralHistory::AiConversation
     end
 
     role :basic_internal, proc { |user| has_basic_internal_permissions?(user) } do
-      # right now we let them read all conversations, we aren't yet restricting to only see own
-      if ScihistDigicoll::Env.lookup("feature_ai_for_basic_internal")
-        can :read, OralHistory::AiConversation
-        can :create, OralHistory::AiConversation
-      end
-
       # We have to look at associated work/oh, can bebit expensive in bulk, beware
       # basic_internal read published AND automatic-approval requestable.
       can :read, Asset do |asset, user|
