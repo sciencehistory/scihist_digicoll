@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_16_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -255,10 +255,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_120000) do
     t.text "comment"
     t.datetime "created_at", null: false
     t.bigint "oral_history_ai_conversation_id", null: false
+    t.bigint "patron_id"
     t.integer "rating"
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.index ["oral_history_ai_conversation_id"], name: "idx_on_oral_history_ai_conversation_id_33d8a144e0"
+    t.index ["patron_id"], name: "index_oral_history_ai_conversation_feedbacks_on_patron_id"
     t.index ["user_id"], name: "index_oral_history_ai_conversation_feedbacks_on_user_id"
   end
 
@@ -393,6 +395,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_120000) do
   add_foreign_key "oral_history_access_requests", "kithe_models", column: "work_id"
   add_foreign_key "oral_history_access_requests", "oral_history_requester_emails"
   add_foreign_key "oral_history_ai_conversation_feedbacks", "oral_history_ai_conversations"
+  add_foreign_key "oral_history_ai_conversation_feedbacks", "oral_history_requester_emails", column: "patron_id"
   add_foreign_key "oral_history_ai_conversation_feedbacks", "users"
   add_foreign_key "oral_history_chunks", "oral_history_content"
   add_foreign_key "oral_history_content", "kithe_models", column: "work_id"

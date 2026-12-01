@@ -38,6 +38,17 @@ module OralHistory
       end
     end
 
+    # staff user if present, else patron, else anonymous
+    def feedback_from(feedback)
+      if feedback.user
+        feedback.user.name.presence || feedback.user.email
+      elsif feedback.patron
+        "#{feedback.patron.name.presence || feedback.patron.email} (patron)"
+      else
+        "Anonymous"
+      end
+    end
+
     def has_error?
       ai_conversation.status_error?
     end

@@ -5,5 +5,7 @@ class OralHistory::AiConversationFeedback < ApplicationRecord
     class_name: "OralHistory::AiConversation",
     foreign_key: :oral_history_ai_conversation_id
 
-  belongs_to :user
+  # nil if left anonymously
+  belongs_to :user, optional: true
+  belongs_to :patron, optional: true
 end
