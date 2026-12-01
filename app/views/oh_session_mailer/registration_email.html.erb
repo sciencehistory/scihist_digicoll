@@ -3,8 +3,12 @@
   Confirm your email address to get access to <%= registered_oral_history_count %> oral histories available to registered patrons.
 </p>
 
-<%= render "login_button", label: "Confirm email and continue", url: login_magic_link(return_to: @return_to) %>
+<p style="margin-bottom: 8px">Your confirmation code is:</p>
 
 <%= render "sign_in_code", code: @sign_in_code %>
+
+<p>Or confirm with one click:</p>
+
+<%= render "login_button", label: "Confirm email and continue", url: login_magic_link(return_to: @return_to) %>
 
 <%= render "footer" %>

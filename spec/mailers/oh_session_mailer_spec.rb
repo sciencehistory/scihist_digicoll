@@ -12,7 +12,7 @@ RSpec.describe OhSessionMailer, :type => :mailer do
   it "it has good metadata" do
     expect(mail.to).to eq ([patron.email])
     expect(mail.from).to eq(["oralhistory@sciencehistory.org"])
-    expect(mail.subject).to eq "Your Science History Institute Oral Histories sign-in link"
+    expect(mail.subject).to match /\A\d{6} is your Science History Institute sign-in code\z/
   end
 
   it "includes an auto-login-link" do
