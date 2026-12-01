@@ -29,8 +29,9 @@
 
   <div class="form-inputs">
     <% if signed_in_patron %>
-      <%# not editable here, and not submitted: controller uses the signed-in patron %>
-      <dl class="row">
+      <%# already signed in, attributes are not editable.
+          mb-0 to let the paragraph below space properly %>
+      <dl class="row mb-0">
         <dt class="col-sm-3">Your name</dt>
         <dd class="col-sm-9"><%= signed_in_patron.name.presence || "—" %></dd>
 
@@ -40,6 +41,12 @@
         <dt class="col-sm-3">Your institution</dt>
         <dd class="col-sm-9"><%= signed_in_patron.institution.presence || "—" %></dd>
       </dl>
+
+      <p class="fw-bold">
+        <span class="text-danger">Not you?</span>
+        <%# submits a hidden form below with standard HTML 'form' attribute, because we can't nest forms %>
+        <%= button_tag "Please sign out", type: "submit", form: "oh-request-sign-out", class: "btn btn-link p-0 align-baseline fw-bold" %>
+      </p>
     <% else %>
       <div class="row">
         <div class="col">
@@ -106,4 +113,12 @@
       If you have any questions about transcripts, recordings, or usage permissions, please contact the Center for Oral History at <%= link_to ScihistDigicoll::Env.lookup!(:oral_history_email_address), "mailto:#{ScihistDigicoll::Env.lookup!(:oral_history_email_address)}", class: "alert-link" %>.
     </p>
   </div>
+<% end %>
+
+<% if current_patron %>
+  <%# a hidden form that's submitted by button_to link above, since forms can't be nested. Will
+      log out and then re-display form, which will wind up in modal cause of blacklight modal %>
+  <%= form_tag oral_history_session_path(return_to: oral_history_request_form_path(@work.friendlier_id)),
+        method: :delete, id: "oh-request-sign-out", data: { blacklight_modal: "preserve" } do %>
+  <% end %>
 <% end %>

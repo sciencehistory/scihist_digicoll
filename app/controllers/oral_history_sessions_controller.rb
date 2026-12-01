@@ -81,6 +81,12 @@ class OralHistorySessionsController < ApplicationController
   def destroy
     sign_out(:patron)
 
+    # e.g. back to a request form, to fill out as someone else
+    if safe_return_to
+      redirect_to safe_return_to, status: :see_other
+      return
+    end
+
     redirect_to helpers.root_path, :flash => { :success => "You have been signed out of Oral Histories. You can sign in again from the link in any email we have sent you." }
   end
 
