@@ -1,7 +1,4 @@
 <%# locals: (code:) %>
-<p>
-  Or enter this code on the page where you asked for this email:
-  <b data-sign-in-code="true" style="font-size: 20px; letter-spacing: 2px; white-space: nowrap"><%= code.first(3) %> <%= code.last(3) %></b>
-  <br>
-  <span style="color: #555">The code expires in <%= Patron::SIGN_IN_CODE_EXPIRE.in_minutes.to_i %> minutes.</span>
-</p>
+<%# own line, unbroken, so easy to select and copy. Caller introduces it. %>
+<p data-sign-in-code="true" style="margin: 0 0 8px; font-family: Menlo, Consolas, 'Courier New', monospace; font-size: 28px; font-weight: bold; letter-spacing: 4px"><%= code %></p>
+<p style="color: #555">Enter it on the page where you asked for this email. It expires in <%= Patron::SIGN_IN_CODE_EXPIRE.in_minutes.to_i %> minutes.</p>
