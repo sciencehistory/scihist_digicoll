@@ -6,55 +6,67 @@
 we want the full width of the screen, no margins or padding. %>
 <% content_for(:full_width_layout, true) %>
 
-<div itemscope itemtype="http://schema.org/CollectionPage" class="container-fluid collection-show oral-history-collection-splash">
-  <div class="collection-banner"></div>
+<div itemscope itemtype="http://schema.org/CollectionPage" class="oral-history-collection-splash">
+  <div class="collection-top">
+    <div class="collection-top-inner">
+      <div class="collection-splash-image"></div>
 
-  <div class="collection-top row g-0">
-    <div class="collection-desc-container col-lg">
       <div class="collection-desc">
-        <div class="show-title">
-          <header>
-            <div class="show-genre"><%= link_to "Collections", collections_path %></div>
-            <h1>
-              <%= link_to collection.title, collection_path(collection), class: "title-link" %> <%= publication_badge(collection) %>
-              <% if can? :update, collection %>
-                <%= link_to "Edit", edit_admin_collection_path(collection), class: "btn btn-secondary float-end" %>
-              <% end %>
-            </h1>
-          </header>
-        </div>
+        <header class="show-title">
+          <div class="show-genre"><%= link_to "Collections", collections_path %></div>
+          <h1>
+            <%= link_to collection.title, collection_path(collection), class: "title-link" %> <%= publication_badge(collection) %>
+            <% if can? :update, collection %>
+              <%= link_to "Edit", edit_admin_collection_path(collection), class: "btn btn-secondary float-end" %>
+            <% end %>
+          </h1>
+        </header>
 
         <p class="show-item-count">
           <%= render CollectionCountComponent.new(collection) %>
         </p>
 
         <div class="collection-search-form">
-          <%= form_tag "", method: :get do |f| %>
-           <div class="input-group">
-              <%= search_field_tag :q, '', class: "q form-control",
-                  id: "collectionQ",
-                  autocomplete: "off",
-                  placeholder:  t("collection.search_form.search_field.placeholder"),
-                  :"aria-label" => t('collection.search_form.search_field.label')
-              %>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="keyword-search-tab" data-bs-toggle="tab" data-bs-target="#keyword-search-tab-pane" type="button" role="tab" aria-controls="keyword-search-tab-pane" aria-selected="true">Keyword Search</button>
+            </li>
 
-              <label class="visually-hidden" for="collectionQ"><%= t('collection.search_form.search_field.label') %></label>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="ai-search-tab" data-bs-toggle="tab" data-bs-target="#ai-search-tab-pane" type="button" role="tab" aria-controls="ai-search-tab-pane" aria-selected="false"><i class="fa fa-lightbulb-o me-1" aria-hidden="true"></i> AI-Assisted Research</button>
+            </li>
+          </ul>
 
-              <button type="submit" class="btn btn-brand-main" title="Search">
-                <%= t('blacklight.search.form.submit') %>
-              </button>
+          <div class="tab-content">
+            <div class="tab-pane active" id="keyword-search-tab-pane" role="tabpanel" aria-labelledby="keyword-search-tab">
+              <%= form_tag "", method: :get do |f| %>
+                <div class="input-group">
+                  <%= search_field_tag :q, '', class: "q form-control",
+                      id: "collectionQ",
+                      autocomplete: "off",
+                      placeholder:  t("collection.search_form.search_field.placeholder"),
+                      :"aria-label" => t('collection.search_form.search_field.label')
+                  %>
+
+                  <label class="visually-hidden" for="collectionQ"><%= t('collection.search_form.search_field.label') %></label>
+
+                  <button type="submit" class="btn btn-brand-main" title="Search">
+                    <%= t('blacklight.search.form.submit') %>
+                  </button>
+                </div>
+              <% end %>
             </div>
-          <% end %>
+
+            <div class="tab-pane" id="ai-search-tab-pane" role="tabpanel" aria-labelledby="ai-search-tab">
+              Placeholder for AI search.
+            </div>
+          </div>
         </div>
 
         <div class="oh-collection-description">
           <%= DescriptionDisplayFormatter.new(collection.description).format %>
         </div>
-
       </div>
-    </div>
-
-    <div class="collection-splash-thumb col-lg">
     </div>
   </div>
 
