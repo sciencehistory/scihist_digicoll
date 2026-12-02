@@ -20,48 +20,17 @@
     <%= f.button :submit, "Ask", class: "btn btn-brand-main flex-shrink-0" %>
   </div>
 
-  <%# f.input :access_limit, as: :radio_buttons, required: false,
-          collection: [
-            ['immediate_ohms_only', "Only those with synchronized audio (OHMS) — #{@immediate_ohms_only_count}"],
-            ['immediate_only', "Only those fully public (do not require request) — #{@immediate_only_count}"],
-            ['immediate_or_automatic', "Both fully public and those with automatically approved request — #{@immediate_or_automatic_count}"],
-            ['', "All: Includes those which require request approval — #{@all_count}"]
-          ],
-          label_method: ->(item) { item[1].html_safe },
-          value_method: ->(item) { item[0] },
-          checked: '',
-          label: "Which Oral Histories to consider in search" %>
-
 <% end %>
 
 <details class="mb-3 ai-conversation-help">
-  <summary class="text-link">Some details about how this tool works</summary>
+  <summary class="text-link">How this tool works and what it can do</summary>
 
   <div class="p-3">
-    <h2 class="h5 mt-0">Tips for asking</h2>
-
-    <p class="mb-1">It works best with a specific topic or experience, asking what interviewees said about it:</p>
-    <ul>
-      <li>What did interviewees say about the mentors who shaped their careers?</li>
-      <li>Is there any discussion of laboratory safety or accidents?</li>
-      <li>How did chemists describe moving from academia into industry?</li>
-      <li>Find interviewees who describe experiences as women in graduate school.</li>
-    </ul>
-
-    <p class="mb-1">Since it only gathers up to a dozen passages, it can't answer questions like:</p>
-    <ul>
-      <li>How many interviewees…, or list all interviewees who…</li>
-      <li>Who was the most influential…</li>
-      <li>General facts not from the transcripts, such as “What is polymer chemistry?”</li>
-    </ul>
-
-    <p>If the tool can't find enough, try a broader, more general question.</p>
-
     <%= render "oral_history_ai_conversation/technical_details" %>
  </div>
 </details>
 
 <div class="alert alert-warning">
    <i class="fa fa-flask me-2" aria-hidden="true"></i>
-  This is currently a <b>beta test</b> under active research & development.
+  This is an <b>experiment</b> we will continue to evaluate. If you have any questions or concerns, please <a href="mailto:<%= ScihistDigicoll::Env.lookup!(:admin_email) %>">email us</a> at <strong><%= ScihistDigicoll::Env.lookup!(:admin_email) %></strong>.
 </div>

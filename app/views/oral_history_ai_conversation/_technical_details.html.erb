@@ -1,4 +1,27 @@
-<h2 class="h5 mt-0">Current Design Goals for this Project</h2>
+<h2 class="h5 mt-0">How it finds passages</h2>
+
+<p class="mb-3">The tool can't read every transcript to answer your question. It works in two steps:</p>
+<ol>
+  <li class="mb-1"><b>Search:</b> Ahead of time, an AI language model (LLM) assigned every transcript passage coordinates representing what it's <i>about</i>. Passages on similar topics land close together, even if they use different words. Your question is also given coordinates, and the tool picks about a dozen passages closest to it. Finding passages closest in meaning in the AI-generated coordinates can unearth hard to find pertinent passages, but the AI's idea of 'closest' won't always match yours, and can miss relevant passages.</li>
+  <li><b>Summarize:</b> A more powerful LLM AI reads the initially identified passages, filters them again to ensure they are relevant, and describes what they say, with citations.</li>
+</ol>
+<p>It looks at only the top handful of "matches" because the basic <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">"non-agentic RAG"</a> AI approach we are using can only consider a limited amount of text at once.</p>
+<p>Because of this basic approach, it can't give complete or exhaustive answers or summarize our entire collection; it can only find a handful of good relevant results. If there is interest, we could undertake additional development to increase the tool's power and reach.</p>
+<p>The tool intentionally only references text from transcripts on your topic; it can't answer questions about the world or determine truth.</p>
+
+<h2 class="h5">Tips for asking</h2>
+
+<p class="mb-1">It works best with a specific topic or experience, asking what interviewees said about it:</p>
+<ul>
+  <li>Is there any discussion of laboratory safety or accidents?</li>
+  <li>How did scientists describe moving from academia into industry?</li>
+  <li>Does anyone discuss regrets in their career?</li>
+  <li>How do chemical engineers define their discipline? Do they ever discuss the origins of chemical engineering as a distinct discipline?</li>
+  <li>What experiences do interviewees have with professional societies?</li>
+</ul>
+<p>If the tool can't find enough, try a broader, more general question, or asking about a different aspect of your topic.</p>
+
+<h2 class="h5">Current Design Goals for this Project</h2>
 
  <ul>
   <li><b>Answers should be based only on what is in the transcripts</b>, with minimal interpretation or synthesis by the tool itself.</li>
@@ -7,7 +30,7 @@
   <li>The tool should <b>encourage and facilitate engagement</b> with the original oral history transcripts in their full online context.</li>
 </ul>
 
-<h2 class="h5 mt-0">Technical Details</h2>
+<h2 class="h5">Technical Details</h2>
 
 <p>This tool is powered by
     <a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank">Large Language Model (LLM)</a> technology, also known as "AI".
@@ -26,11 +49,4 @@
     <a href="https://github.com/sciencehistory/scihist_digicoll/blob/master/app/views/claude_interactor/system_instructions.text.erb" target="_blank">system prompt</a>,
     and our
    <a href="https://github.com/sciencehistory/scihist_digicoll/blob/master/app/views/claude_interactor/initial_user_prompt.text.erb" target="_blank">engineered user prompt</a>.
- </p>
-
-
-
- <h2 class="h5 mt-0">Let us know your thoughts</h2>
-
- <p>This is an ongoing experiment. If you have any questions or concerns, please contact us at <a href="mailto:<%= ScihistDigicoll::Env.lookup!(:admin_email) %>"><%= ScihistDigicoll::Env.lookup!(:admin_email) %></a>.
  </p>
