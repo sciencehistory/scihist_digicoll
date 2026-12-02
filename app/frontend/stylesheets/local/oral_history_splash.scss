@@ -15,85 +15,112 @@
 }
 
 .oral-history-collection-splash {
-  // show/hide two different images...
-  .collection-splash-thumb {
-    display: none;
-  }
-  .collection-banner {
-    background-image: url("@/images/oral_history_wide_banner.jpg");
-    background-size: cover;
-    background-position: center;
-    height: 18rem;
-  }
   .collection-top {
-    margin-bottom: 0;
-  }
-  @include media-breakpoint-up('lg') {
-    .collection-splash-thumb {
-      display: block;
-    }
-    .collection-banner {
-      display: none;
-    }
-  }
-
-
-  // Can get rid of when we have moved totally over to new design!
-  .collection-desc .show-metadata  p {
-    font-family: "sofia-pro","sans-serif" !important;
-    line-height: 1.4 !important;
-  }
-  .show-title h1, .show-title h1 a {
+    background-color: $shi-dark-gray;
     color: white;
-    font-family: "sofia-pro","sans-serif" !important;
+  }
+  .show-title h1 {
+    color: white;
     margin-bottom: 0.5rem;
-    font-weight: 900;
   }
-  .show-title h1 a {
-    text-decoration-color: $shi-red;
+  .show-title .title-link {
+    color: inherit;
+    text-decoration-color: $shi-yellow;
   }
-  .show-genre a:not(:focus):not(:hover), .show-genre a {
+  .show-genre a:not(:focus):not(:hover), .show-genre a, .oh-collection-description a {
     color: $shi-yellow;
   }
-  // can get rid of when we have general new design in there?
-  .oh-collection-description {
-    a {
+  .oh-collection-description a {
+    text-decoration: none;
+    &:hover, &:active {
       color: $shi-yellow;
-      text-decoration-line: none;
-      &:hover {
-        text-decoration-line: underline;
-        text-decoration-color: $shi-yellow;
-      }
+      text-decoration: underline;
     }
   }
 
   .collection-search-form {
     margin-top: 2rem;
     margin-bottom: 2rem;
+
+    // selected tab opens into white content; unselected is a raised outlined button
+    .nav-tabs {
+      --bs-nav-tabs-border-color: transparent;
+      --bs-nav-tabs-link-active-color: #{$body-color};
+      --bs-nav-tabs-link-active-bg: white;
+      --bs-nav-tabs-link-active-border-color: white;
+      gap: map-get($spacers, 1);
+      align-items: flex-start;
+
+      // selected tab extends lower, leaving unselected raised off the content
+      .nav-link.active {
+        padding-bottom: calc(var(--bs-nav-link-padding-y) + #{map-get($spacers, 1)});
+      }
+
+      // outlined "ghost" button on dark band, fills white on hover
+      .nav-link:not(.active) {
+        color: white;
+        background-color: transparent;
+        border-color: white;
+
+        &:hover, &:focus {
+          color: $body-color;
+          background-color: white;
+        }
+      }
+    }
+    .tab-content {
+      color: $body-color;
+      background-color: white;
+      padding: map-get($spacers, 4) map-get($spacers, 3);
+    }
   }
 
-
-  .collection-desc-container {
-    background-color: $shi-teal;
+  // collapsed: wide banner above text
+  @include media-breakpoint-down(lg) {
+    .collection-splash-image {
+      background-image: url("@/images/oral_history_wide_banner.jpg");
+      background-size: cover;
+      background-position: center;
+      height: 18rem;
+    }
+    .collection-desc {
+      max-width: calc(#{$max-readable-width} + 6rem);
+      padding: 4rem 3.5vw 3rem 3.5vw;
+      margin: 0 auto;
+    }
   }
 
-  .collection-desc {
-    max-width: calc(#{$max-readable-width} + 6rem);
-    padding: 4rem 3.5vw 3rem 3.5vw;
+  // side by side: text and inset image top-aligned
+  @include media-breakpoint-up(lg) {
+    .collection-top-inner {
+      @include shi-full-width-inner-mixin;
+      display: flex;
+      padding-top: $spacer * 3;
+    }
+    .collection-desc {
+      flex: 1 1 0;
+      max-width: $max-readable-width;
+      padding-bottom: $spacer * 2;
+    }
+    .collection-splash-image {
+      order: 1;
+      flex: 0 0 35%;
+      // right margin adds to the container's gutter padding for ~4rem total
+      margin: 0 ($spacer * 4 - $grid-gutter-width) ($spacer * 4) ($spacer * 4);
+      overflow: hidden;
 
-    color: white;
-    font-family: "sofia-pro","sans-serif";
-
-    margin: 0 auto;
-  }
-
-  .collection-splash-thumb {
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-width: 266px;
-
-    background-image: url("@/images/oral_history_collection_splash.jpg");
-    background-size: cover;
+      // height is 3/4 of width, or 90% of row height if that's taller
+      &::before {
+        content: "";
+        display: block;
+        // explicit width stops min-height from widening it via the ratio
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        min-height: 90%;
+        background-image: url("@/images/oral_history_collection_splash.jpg");
+        background-size: cover;
+      }
+    }
   }
 
   .canned-queries-container {
