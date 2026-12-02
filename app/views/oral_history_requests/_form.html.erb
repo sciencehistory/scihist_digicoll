@@ -97,7 +97,7 @@
 
     <%= f.hidden_field :work_friendlier_id, value: @work.friendlier_id %>
 
-    <%= render "turnstile_form_protection" %>
+    <%= render TurnstileFormProtectionComponent.new %>
 
     <div class="form-actions mt-3 d-flex justify-content-end">
       <%= link_to "Cancel", work_path(@work.friendlier_id), class: "btn btn-brand-secondary me-3", data: { bl_dismiss: "modal" } %>
