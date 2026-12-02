@@ -178,7 +178,7 @@
   }
 
   .this-day-container {
-    background-color: $shi-dark-gray;
+    background-color: $shi-teal;
 
     .this-day {
       padding-top: 2rem;
@@ -186,6 +186,7 @@
     }
 
     h2 {
+      color: $shi-yellow;
       margin-bottom: 2rem;
     }
 
