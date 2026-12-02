@@ -58,15 +58,15 @@
         padding-bottom: calc(var(--bs-nav-link-padding-y) + #{map-get($spacers, 1)});
       }
 
-      // outlined "ghost" button on dark band, fills white on hover
+      // yellow outline, the band's link color, fills yellow on hover
       .nav-link:not(.active) {
-        color: white;
+        color: $shi-yellow;
         background-color: transparent;
-        border-color: white;
+        border-color: $shi-yellow;
 
         &:hover, &:focus {
-          color: $body-color;
-          background-color: white;
+          color: $shi-blackish;
+          background-color: $shi-yellow;
         }
       }
     }
@@ -113,6 +113,7 @@
     .collection-top-inner {
       @include shi-full-width-inner-mixin;
       display: flex;
+      align-items: flex-start;
       padding-top: $spacer * 3;
     }
     .collection-desc {
@@ -122,22 +123,12 @@
     }
     .collection-splash-image {
       order: 1;
-      flex: 0 0 35%;
+      flex: 0 0 40%;
       // right margin adds to the container's gutter padding for ~4rem total
       margin: 0 ($spacer * 4 - $grid-gutter-width) ($spacer * 4) ($spacer * 4);
-      overflow: hidden;
-
-      // height is 3/4 of width, or 90% of row height if that's taller
-      &::before {
-        content: "";
-        display: block;
-        // explicit width stops min-height from widening it via the ratio
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        min-height: 90%;
-        background-image: url("@/images/oral_history_collection_splash.jpg");
-        background-size: cover;
-      }
+      aspect-ratio: 4 / 3;
+      background-image: url("@/images/oral_history_collection_splash.jpg");
+      background-size: cover;
     }
   }
 
