@@ -97,3 +97,8 @@ details.admin-debug-info {
   // terrible hack to get admin debug info back with footer, sorry.
   margin-bottom: (-1 * map-get($spacers, 5) + $paragraph-spacer) !important;
 }
+
+// example placeholder matches the .small intro text; typed text stays normal size
+textarea[data-ai-conversation-q]::placeholder {
+  font-size: $small-font-size;
+}
