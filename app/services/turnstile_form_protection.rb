@@ -30,13 +30,13 @@ class TurnstileFormProtection
     new(
       token: controller.params[RESPONSE_PARAM],
       remote_ip: controller.request.remote_ip,
-      bot_challenge_passed: BotChallengePage::BotChallengePageController._bot_detect_passed_good?(controller)
+      bot_challenge_passed: BotChallengePage::BotChallengePageController.bot_challenge_passed?(controller.request)
     )
   end
 
   # @param token [String] turnstile token submitted, usually from params["cf-turnstile-response"]
   # @param remote_ip [String] usually from request.remote_ip
-  # @param bot_challenge_passed [Boolean] usually from BotChallengePage::BotChallengePageController._bot_detect_passed_good?(controller_instance)
+  # @param bot_challenge_passed [Boolean] usually from BotChallengePage::BotChallengePageController.bot_challenge_passed?(request)
   def initialize(token:, remote_ip:, bot_challenge_passed:)
     @token = token
     @remote_ip = remote_ip
