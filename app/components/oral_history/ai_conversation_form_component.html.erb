@@ -1,24 +1,13 @@
-<details class="mb-3 ai-conversation-help">
-  <summary class="text-link">Tips for using this tool</summary>
-
-  <div class="p-3">
-    <p>Enter a research question about what is in our oral histories, and this tool will use AI technologies to try to answer, based only on information it finds in the interview transcripts.</p>
-
-    <ul class="mb-2">
-      <li>List interviewees who…</li>
-      <li>I'm looking for experiencies about…</li>
-      <li>Which interviewees…</li>
-      <li>Is there any discussion of…</li>
-      <li>Can you tell me about…</li>
-    </ul>
-
-    Or, just describe in your own words what you're looking for. If the tool can't find enough, you might try asking a broader more general question.
-  </div>
-</details>
+<p class="small">
+  Ask a question or describe what you're looking for.
+  AI technologies will be used to find and present some passages on your topic from our interview transcripts, with citations.
+  Try: <em>“What did interviewees say about work-life balance?”</em> or <em>“Is there any discussion of laboratory safety?”</em>
+</p>
 
 <%= helpers.simple_form_for :"", url: oral_history_ai_conversation_index_path, method: :post do |f| %>
 
-  <%= f.text_area :q, value: q, class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3 %>
+  <%= f.text_area :q, value: q, class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3,
+        placeholder: "What did interviewees say about…" %>
 
   <%= render TurnstileFormProtectionComponent.new %>
 
@@ -49,6 +38,25 @@
   <summary class="text-link">Some details about how this tool works</summary>
 
   <div class="p-3">
+    <h2 class="h5 mt-0">Tips for asking</h2>
+
+    <p class="mb-1">It works best with a specific topic or experience, asking what interviewees said about it:</p>
+    <ul>
+      <li>What did interviewees say about the mentors who shaped their careers?</li>
+      <li>Is there any discussion of laboratory safety or accidents?</li>
+      <li>How did chemists describe moving from academia into industry?</li>
+      <li>Find interviewees who describe experiences as women in graduate school.</li>
+    </ul>
+
+    <p class="mb-1">Since it only gathers up to a dozen passages, it can't answer questions like:</p>
+    <ul>
+      <li>How many interviewees…, or list all interviewees who…</li>
+      <li>Who was the most influential…</li>
+      <li>General facts not from the transcripts, such as “What is polymer chemistry?”</li>
+    </ul>
+
+    <p>If the tool can't find enough, try a broader, more general question.</p>
+
     <%= render "oral_history_ai_conversation/technical_details" %>
  </div>
 </details>

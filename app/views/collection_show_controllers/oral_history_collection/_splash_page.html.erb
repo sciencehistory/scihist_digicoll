@@ -39,12 +39,14 @@ we want the full width of the screen, no margins or padding. %>
 
           <div class="tab-content">
             <div class="tab-pane active" id="keyword-search-tab-pane" role="tabpanel" aria-labelledby="keyword-search-tab">
+              <p class="small">Find all interviews that mention specific words or names in their transcripts or descriptions.</p>
+
               <%= form_tag "", method: :get do |f| %>
                 <div class="input-group">
                   <%= search_field_tag :q, '', class: "q form-control",
                       id: "collectionQ",
                       autocomplete: "off",
-                      placeholder:  t("collection.search_form.search_field.placeholder"),
+                      placeholder: "Search interviews",
                       :"aria-label" => t('collection.search_form.search_field.label')
                   %>
 
