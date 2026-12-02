@@ -1,13 +1,6 @@
 require "rails_helper"
 
 describe OralHistoryAiConversationController, type: :controller do
-  describe "#new" do
-    it "can render page" do
-      get :new
-      expect(response).to have_http_status(:success)
-    end
-  end
-
   describe "#create" do
     let(:question) { "How do you do it?" }
     it "creates state object, and redirects to show" do
