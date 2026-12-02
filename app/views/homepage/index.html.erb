@@ -10,12 +10,7 @@ we want the full width of the screen, no margins or padding. %>
 
 <%= render 'homepage/hero_image_and_search_form' %>
 
-<div class="homepage-ai-link">
-  <i class="fa fa-flask" aria-hidden="true"></i>
-  BETA:
-  <%= link_to "Oral History AI-assisted search", oral_histories_collection_path(anchor: "tab=ai-search-tab-pane") %>
-</div>
-
 <%= render 'homepage/recent_items' %>
+<%= render 'homepage/oral_histories' %>
 <%= render 'homepage/featured_topics' %>
 <%= render 'homepage/collections' %>
