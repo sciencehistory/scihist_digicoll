@@ -2,8 +2,8 @@
 
 <p class="mb-3">The tool can't read every transcript to answer your question. It works in two steps:</p>
 <ol>
-  <li class="mb-1"><b>Search:</b> Ahead of time, an AI language model (LLM) assigned every transcript passage coordinates representing what it's <i>about</i>. Passages on similar topics land close together, even if they use different words. Your question is also given coordinates, and the tool picks about a dozen passages closest to it. Finding passages closest in meaning in the AI-generated coordinates can unearth hard to find pertinent passages, but the AI's idea of 'closest' won't always match yours, and can miss relevant passages.</li>
-  <li><b>Summarize:</b> A more powerful LLM AI reads the initially identified passages, filters them again to ensure they are relevant, and describes what they say, with citations.</li>
+  <li class="mb-1"><b>Search:</b> Ahead of time, a Large Language Model (LLM) assigned coordinates to every section of each individual transcript; these coordinates represent what that passage is "about." Coordinates for passages on similar topics land close together, even if those excerpts use different words to describe the same ideas. Your question is also given coordinates, and the AI tool picks about a dozen transcript excerpts "closest" to it. Finding passages closest in meaning in the AI-generated coordinates can unearth hard to find pertinent excerpts, but the AI's idea of 'closest' won't always match yours, and it can miss relevant sections.</li>
+  <li><b>Summarize:</b> A more powerful LLM AI reads the initially identified excerpts, filters them again to ensure they are relevant, and describes what they say, with citations.</li>
 </ol>
 <p>It looks at only the top handful of "matches" because the basic <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">"non-agentic RAG"</a> AI approach we are using can only consider a limited amount of text at once.</p>
 <p>Because of this basic approach, it can't give complete or exhaustive answers or summarize our entire collection; it can only find a handful of good relevant results. If there is interest, we could undertake additional development to increase the tool's power and reach.</p>
@@ -11,7 +11,7 @@
 
 <h2 class="h5">Tips for asking</h2>
 
-<p class="mb-1">It works best with a specific topic or experience, asking what interviewees said about it:</p>
+<p class="mb-1">This tool works best with a specific topic or experience, asking what interviewees said about it:</p>
 <ul>
   <li>Is there any discussion of laboratory safety or accidents?</li>
   <li>How did scientists describe moving from academia into industry?</li>
@@ -40,7 +40,7 @@
 
   <p>An initial retrieval phase uses a semantic vector search using an <a href="https://www.cloudflare.com/learning/ai/what-are-embeddings/" target="_blank">embedding</a> model to identify around a dozen passages from our oral history transcripts that are likely to be of use to address the question. We currently use the <code><b><%= OralHistoryChunk::HUMAN_READABLE_EMBEDDING_MODEL_NAME %></b></code> embedding model.</p>
 
-  <p>The generation phase then uses an LLM to filter, describe, and summarize the retrieved passages. We currently use the <code><b><%= OralHistory::ClaudeInteractor::HUMAN_READABLE_MODEL_NAME %></b></code> model for this.</p>
+  <p>The generation phase then uses an LLM to filter, describe, and summarize the retrieved quotes. We currently use the <code><b><%= OralHistory::ClaudeInteractor::HUMAN_READABLE_MODEL_NAME %></b></code> model for this.</p>
 
   <p>
     All of our software source code is available with an open source license, as part of the
