@@ -9,6 +9,10 @@
         aria: { label: "Ask a question or describe what you're looking for" },
         placeholder: "For example, “What did interviewees say about work-life balance?”" %>
 
+  <% if error.present? %>
+    <div class="alert alert-danger" role="alert"><%= error %></div>
+  <% end %>
+
   <%= render TurnstileFormProtectionComponent.new %>
 
   <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
