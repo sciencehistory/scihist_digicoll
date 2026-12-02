@@ -22,18 +22,16 @@
 
   <%= render TurnstileFormProtectionComponent.new %>
 
-  <div class="d-flex justify-content-end mb-3">
-    <%= f.button :submit, "Ask", class: "btn btn-brand-main" %>
-  </div>
-
-
-  <div>
+  <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
     <%= f.input :include_restricted, as: :boolean, input_html: { checked: include_restricted },
             label: "Include restricted-access oral history transcripts",
             hint: "Restricted-access transcripts require a request and approval process to access complete transcripts"
     %>
 
-    <%# f.input :access_limit, as: :radio_buttons, required: false,
+    <%= f.button :submit, "Ask", class: "btn btn-brand-main flex-shrink-0" %>
+  </div>
+
+  <%# f.input :access_limit, as: :radio_buttons, required: false,
           collection: [
             ['immediate_ohms_only', "Only those with synchronized audio (OHMS) — #{@immediate_ohms_only_count}"],
             ['immediate_only', "Only those fully public (do not require request) — #{@immediate_only_count}"],
@@ -44,7 +42,6 @@
           value_method: ->(item) { item[0] },
           checked: '',
           label: "Which Oral Histories to consider in search" %>
-  </div>
 
 <% end %>
 
