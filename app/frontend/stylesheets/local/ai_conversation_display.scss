@@ -41,6 +41,10 @@ details.ai-conversation-help {
   border: 1px solid $accordion-border-color;
   // Looks more balanced to have a bit less on top instead of being actually equal
   padding: 0.25rem 0.75rem 0.5rem 0.75rem;
+
+  h2 {
+    color: $shi-red;
+  }
 }
 
 // Icon bullets on li from fontawesome 4 icon in svg -- needs additional class with
@@ -96,4 +100,9 @@ li.ai-icon-bullet-checkmark::before {
 details.admin-debug-info {
   // terrible hack to get admin debug info back with footer, sorry.
   margin-bottom: (-1 * map-get($spacers, 5) + $paragraph-spacer) !important;
+}
+
+// example placeholder matches the .small intro text; typed text stays normal size
+textarea[data-ai-conversation-q]::placeholder {
+  font-size: $small-font-size;
 }
