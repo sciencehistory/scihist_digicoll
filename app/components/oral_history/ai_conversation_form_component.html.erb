@@ -11,8 +11,8 @@
 
   <%= render TurnstileFormProtectionComponent.new %>
 
-  <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-    <%= f.input :include_restricted, as: :boolean, input_html: { checked: include_restricted },
+  <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+    <%= f.input :include_restricted, as: :boolean, input_html: { checked: include_restricted }, wrapper_html: { class: "mb-0" },
             label: "Include restricted-access oral history transcripts",
             hint: "Restricted-access transcripts require a request and approval process to access complete transcripts"
     %>
@@ -63,5 +63,5 @@
 
 <div class="alert alert-warning">
    <i class="fa fa-flask me-2" aria-hidden="true"></i>
-  This is currently a <b>beta test</b> under active research & development, available only to internal Science History Institute users and invited guests.
+  This is currently a <b>beta test</b> under active research & development.
 </div>

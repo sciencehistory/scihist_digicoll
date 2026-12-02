@@ -39,8 +39,10 @@
   }
 
   .collection-search-form {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    $tab-padding-y: map-get($spacers, 4);
+    $tab-padding-x: map-get($spacers, 3);
+
+    margin: 2rem 0;
 
     // selected tab opens into white content; unselected is a raised outlined button
     .nav-tabs {
@@ -68,10 +70,26 @@
         }
       }
     }
+
     .tab-content {
       color: $body-color;
       background-color: white;
-      padding: map-get($spacers, 4) map-get($spacers, 3);
+      padding: $tab-padding-y $tab-padding-x;
+
+      // like .modal-flush-alert-bottom: closing "how it works" and beta alert run flush to panel edges
+      details.ai-conversation-help, .alert:last-child {
+        margin-left: -$tab-padding-x;
+        margin-right: -$tab-padding-x;
+        padding: $alert-padding-y $alert-padding-x;
+        border-width: var(--bs-border-width) 0 0;
+        border-radius: 0;
+      }
+      details.ai-conversation-help {
+        margin-bottom: 0 !important; // beats .mb-3 it @extends
+      }
+      .alert:last-child {
+        margin-bottom: -$tab-padding-y;
+      }
     }
   }
 
