@@ -11,6 +11,13 @@ class OralHistoryAiConversationController < ApplicationController
   end
 
   def create
+    # form isn't bot-challenged, so require turnstile here unless challenge already passed
+    unless turnstile_form_protection.passed?
+      flash.now[:alert] = TurnstileFormProtection::FAILED_MESSAGE
+      render :new
+      return
+    end
+
     # convert include_restricted to an access limit; empty access limit means searching everything.
     include_restricted = params["include_restricted"] == "1"
     search_params = { "access_limit" => (include_restricted ? nil : 'immediate_or_automatic')}
@@ -36,4 +43,16 @@ class OralHistoryAiConversationController < ApplicationController
       render OralHistory::AiConversationDisplayComponent.new(conversation), layout: false
     end
   end
+
+  private
+
+  # one per request, for the form partial and the submit check
+  def turnstile_form_protection
+    @turnstile_form_protection ||= TurnstileFormProtection.new(
+      token: params["cf-turnstile-response"],
+      remote_ip: request.remote_ip,
+      bot_challenge_passed: BotChallengePage::BotChallengePageController._bot_detect_passed_good?(self)
+    )
+  end
+  helper_method :turnstile_form_protection
 end
