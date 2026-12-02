@@ -18,6 +18,7 @@ class OralHistoryAiConversationController < ApplicationController
 
     # convert include_restricted to an access limit; empty access limit means searching everything.
     include_restricted = params["include_restricted"] == "1"
+    session[OralHistory::AiConversationFormComponent::INCLUDE_RESTRICTED_SESSION_KEY] = include_restricted
     search_params = { "access_limit" => (include_restricted ? nil : 'immediate_or_automatic')}
 
     conversation = OralHistoryAiConversationJob.launch(session_id: session.id, question: params.require(:q), search_params: search_params)
