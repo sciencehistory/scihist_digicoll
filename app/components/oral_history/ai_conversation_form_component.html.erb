@@ -1,13 +1,13 @@
 <p class="small">
   Ask a question or describe what you're looking for.
   AI technologies will be used to find and present some passages on your topic from our interview transcripts, with citations.
-  Try: <em>“What did interviewees say about work-life balance?”</em> or <em>“Is there any discussion of laboratory safety?”</em>
 </p>
 
 <%= helpers.simple_form_for :"", url: oral_history_ai_conversation_index_path, method: :post do |f| %>
 
   <%= f.text_area :q, value: q, class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3,
-        placeholder: "What did interviewees say about…" %>
+        aria: { label: "Ask a question or describe what you're looking for" },
+        placeholder: "For example, “What did interviewees say about work-life balance?”" %>
 
   <%= render TurnstileFormProtectionComponent.new %>
 
