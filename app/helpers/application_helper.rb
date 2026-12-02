@@ -56,7 +56,7 @@ module ApplicationHelper
     has_search_parameters? || (params[:page].present? && params[:page] != "1")
   end
 
-  def oral_histories_collection_path
-    collection_path(ScihistDigicoll::Env.lookup!(:oral_history_collection_id))
+  def oral_histories_collection_path(**additional_args)
+    collection_path(ScihistDigicoll::Env.lookup!(:oral_history_collection_id), **additional_args)
   end
 end
