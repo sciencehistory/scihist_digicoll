@@ -205,26 +205,53 @@
       }
     }
 
-    .homepage-ai-link {
-      background-color: $shi-maroon;
-      color: $shi-yellow;
+    .homepage-oral-histories {
+      background-color: $shi-dark-gray;
 
-      a {
+      .title-div h2 {
         color: white;
-        text-decoration: underline;
       }
 
-      padding: 1rem;
+      // matches OH splash page .projects .blurb
+      .description {
+        color: white;
+        font-size: $large-blurb-font-size;
+        text-align: justify;
+        width: 100%;
+        max-width: 56ch;
+        margin: 1.5rem auto 0;
+        padding: 0 $grid-gutter-width * 0.5;
 
-      font-size: 1.25rem;
-      text-align: center;
+        a {
+          color: $shi-yellow;
+          text-decoration: none;
+          &:hover, &:active {
+            color: $shi-yellow;
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .search-tabs-container {
+        max-width: $max-readable-width;
+        margin: 2rem auto 0;
+        padding: 0 $grid-gutter-width * 0.5;
+      }
     }
 
     .featured-topics {
-        background-color: $shi-dark-gray;
+        background-color: $shi-teal;
 
         .title-div h2, .title-div {
           color: white;
+        }
+
+        .title-div h2 a {
+          color: $shi-yellow;
+          text-decoration: none;
+          &:hover, &:focus {
+            text-decoration: underline;
+          }
         }
 
         .featured-topic {
