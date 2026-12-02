@@ -10,9 +10,8 @@ class OralHistoryAiConversationController < ApplicationController
   def create
     authorize! :create, OralHistory::AiConversation
 
-    # convert include_restricted presence/absence to an access limit restriction, if
-    # user is allolwed to do so. Empty access limit means you are searching everything.
-    include_restricted = (ScihistDigicoll::Env.lookup(:ai_searchable_restricted_oh) || can?(:access_staff_functions)) && params["include_restricted"] == "1"
+    # convert include_restricted to an access limit; empty access limit means searching everything.
+    include_restricted = params["include_restricted"] == "1"
     search_params = { "access_limit" => (include_restricted ? nil : 'immediate_or_automatic')}
 
     conversation = OralHistoryAiConversationJob.launch(session_id: session.id, question: params.require(:q), search_params: search_params)
