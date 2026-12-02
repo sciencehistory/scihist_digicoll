@@ -12,7 +12,7 @@ RSpec.describe OhSessionMailer, :type => :mailer do
   it "it has good metadata" do
     expect(mail.to).to eq ([patron.email])
     expect(mail.from).to eq(["oralhistory@sciencehistory.org"])
-    expect(mail.subject).to eq "Your Science History Institute Oral Histories sign-in link"
+    expect(mail.subject).to match /\A\d{6} is your Science History Institute sign-in code\z/
   end
 
   it "includes an auto-login-link" do
@@ -20,7 +20,8 @@ RSpec.describe OhSessionMailer, :type => :mailer do
     # every time you call it, I guess this works?
     allow_any_instance_of(Patron).to receive(:generate_token_for).with(:auto_login).and_return("TOKEN")
 
-    expect(mail.body).to include("<a data-auto-login-link=\"true\" href=\"#{login_oral_history_session_url('TOKEN')}\">")
+    link = Nokogiri::HTML(mail.body.decoded).at_css("a[data-auto-login-link]")
+    expect(link["href"]).to eq login_oral_history_session_url("TOKEN")
   end
 
   it "includes a working sign-in code" do
