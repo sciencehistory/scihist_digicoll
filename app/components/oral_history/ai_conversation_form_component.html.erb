@@ -5,13 +5,13 @@
 
 <%= helpers.simple_form_for :"", url: oral_history_ai_conversation_index_path, method: :post do |f| %>
 
-  <%= f.text_area :q, value: q, class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3,
+  <%= f.text_area :q, value: q, class: "form-control text mb-4", data: { ai_conversation_q: true }, required: true, rows: 3,
         aria: { label: "Ask a question or describe what you're looking for" },
         placeholder: "For example, “What did interviewees say about work-life balance?”" %>
 
   <%= render TurnstileFormProtectionComponent.new %>
 
-  <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+  <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
     <%= f.input :include_restricted, as: :boolean, input_html: { checked: include_restricted }, wrapper_html: { class: "mb-0" },
             label: "Include restricted-access oral history transcripts",
             hint: "Restricted-access transcripts require a request and approval process to access complete transcripts"
