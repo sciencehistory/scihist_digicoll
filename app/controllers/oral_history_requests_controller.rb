@@ -190,7 +190,7 @@ private
     end
 
     # before anything that could send an email
-    unless turnstile_form_protection.passed?
+    unless TurnstileFormProtection.for(self).passed?
       @oral_history_request = OralHistoryRequest.new(work: @work, patron: current_patron, intended_use: form_params[:intended_use])
       @oral_history_request.errors.add(:base, TurnstileFormProtection::FAILED_MESSAGE)
       render :new
@@ -262,14 +262,4 @@ private
     email = current_patron&.email || params[:patron_email]
     Honeybadger.context({ patron_email: email })
   end
-
-  # one per request, for the form partial and the submit check
-  def turnstile_form_protection
-    @turnstile_form_protection ||= TurnstileFormProtection.new(
-      token: params["cf-turnstile-response"],
-      remote_ip: request.remote_ip,
-      bot_challenge_passed: BotChallengePage::BotChallengePageController._bot_detect_passed_good?(self)
-    )
-  end
-  helper_method :turnstile_form_protection
 end

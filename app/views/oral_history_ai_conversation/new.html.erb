@@ -34,7 +34,7 @@
 
     <%= f.text_area :q, value: params[:q], class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3 %>
 
-    <%= render "turnstile_form_protection" %>
+    <%= render TurnstileFormProtectionComponent.new %>
 
     <div class="d-flex justify-content-end mb-3">
       <%= f.button :submit, "Ask", class: "btn btn-brand-main" %>

@@ -274,7 +274,7 @@ gem "barnes", "~> 1.0"
 gem 'equivalent-xml'
 
 # temporary new bot challenge page
-gem "bot_challenge_page", ">= 1.1.0", "< 2"
+gem "bot_challenge_page", ">= 1.3.0", "< 2"
 
 gem "ruby-openai", "~> 8.0"
 
