@@ -1,4 +1,8 @@
 class OralHistoryAiConversationController < ApplicationController
+  # refresh is a JS fetch, but user already passed challenge on show before polling it
+  # so challenge should never be triggered by appropriate use
+  bot_challenge only: [:show, :refresh]
+
   # empty question form
   def new
     # for now maybe we're not showing counts at all actually.
