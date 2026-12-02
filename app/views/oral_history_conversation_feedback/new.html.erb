@@ -12,9 +12,11 @@
 
     <div class="modal-body max-readable-width-block">
 
-      <p>
-        <span class="fw-bold">From:</span> <%= current_user.email %>
-      </p>
+      <% if (from_email = current_user&.email || current_patron&.email) %>
+        <p>
+          <span class="fw-bold">From:</span> <%= from_email %>
+        </p>
+      <% end %>
 
       <%= f.input "rating", as: :range, required: false,
           label: "How useful was the answer to you?",

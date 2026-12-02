@@ -1,10 +1,4 @@
 class OralHistoryConversationFeedbackController < ApplicationController
-  before_action do
-    # for now let anyone who can engage in conversations rate any conversation,
-    # we don't record who issued which.
-    authorize! :create, OralHistory::AiConversation
-  end
-
   before_action :set_ai_conversation
 
   # displayed in modal
@@ -17,6 +11,7 @@ class OralHistoryConversationFeedbackController < ApplicationController
     OralHistory::AiConversationFeedback.create!(
       feedback_params.merge(
         user: current_user,
+        patron: current_patron,
         ai_conversation: @ai_conversation,
       )
     )
