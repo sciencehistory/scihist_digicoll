@@ -1,11 +1,25 @@
 module OralHistory
-  # AI question form with tips and beta notice, usable from any controller.
+  # AI question form with tips and beta notice. Restores values and error from flash after a failed submit.
   class AiConversationFormComponent < ApplicationComponent
-    attr_reader :q, :include_restricted
+    # flash key controller sets on failed submit, hash with "q", "include_restricted", "error"
+    FLASH_KEY = :ai_conversation_form
 
-    def initialize(q: nil, include_restricted: true)
-      @q = q
-      @include_restricted = include_restricted
+    def q
+      flash_values["q"]
+    end
+
+    def include_restricted
+      flash_values.fetch("include_restricted", "1") == "1"
+    end
+
+    def error
+      flash_values["error"]
+    end
+
+    private
+
+    def flash_values
+      @flash_values ||= helpers.flash[FLASH_KEY] || {}
     end
   end
 end
