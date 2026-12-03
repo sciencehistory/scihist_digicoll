@@ -72,35 +72,11 @@ class WorkImageShowComponent < ApplicationComponent
     end
   end
 
-  def members_for_transcription_tabs
-    # We never have this state, so didn't write code to handle it. Currently we don't
-    # have any bredig-transcription-type works with more than 8 pages. If we do exceed
-    # batch size, have to figure out how to get what we need to transcripton tabs, perhaps
-    # change UX.
-    if has_transcription_or_translation? && total_count > members_per_batch
-      raise "We were not expecting and can not currently handle a Work that needs transcription tabs and has more than #{members_per_batch} members. This one (#{work.friendlier_id}) has #{total_count}"
-    end
-
-    limited_ordered_viewable_members
+  # Wraps the description in tabs for each kind of text the members have. Gets its texts
+  # from the full members scope, not just the batch of thumbnails we load.
+  def transcription_tabs_component
+    @transcription_tabs_component ||= TranscriptionTabsComponent.new(work: work, members_scope: ordered_viewable_members_scope)
   end
-
-  def has_transcription_or_translation?
-    # at least one 'english_translation' or 'transcription' -- or, if the
-    # gemini_htr_transcripts_feature_flag is on, 'handwriting_transcription' --
-    # that is not NULL and not empty string
-    conditions = [
-      "NULLIF(json_attributes ->> 'english_translation', '') is not null",
-      "NULLIF(json_attributes ->> 'transcription', '') is not null"
-    ]
-    if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag)
-      conditions << "NULLIF(derived_metadata_jsonb ->> 'handwriting_transcription', '') is not null"
-    end
-
-    @has_transcription_or_translation ||= ordered_viewable_members_scope.
-      where(conditions.join(" OR ")).
-      exists?
-  end
-
 
   # We don't want the leaf_representative, we want the direct representative member
   # to pass to MemberImageComponent. This will be an additional SQL fetch to

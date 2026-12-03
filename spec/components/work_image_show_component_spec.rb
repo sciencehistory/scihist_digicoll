@@ -112,31 +112,53 @@ describe WorkImageShowComponent, type: :component do
     end
   end
 
-  describe "#has_transcription_or_translation?" do
-    let(:work) do
-      create(:public_work, members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")])
-    end
-    let(:component) { described_class.new(work) }
+  describe "transcription tabs" do
+    let(:feature_flag) { true }
 
     before do
       allow(ScihistDigicoll::Env).to receive(:lookup).and_call_original
       allow(ScihistDigicoll::Env).to receive(:lookup).with(:gemini_htr_transcripts_feature_flag).and_return(feature_flag)
-      render_inline component
     end
 
-    describe "with the feature flag on" do
-      let(:feature_flag) { true }
+    describe "with a handwriting transcription" do
+      let(:work) do
+        create(:public_work, members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")])
+      end
 
-      it "counts a handwriting transcription" do
-        expect(component.has_transcription_or_translation?).to be true
+      describe "with the feature flag on" do
+        it "shows the AI Transcription tab" do
+          render_inline described_class.new(work)
+          expect(page).to have_link("AI Transcription", href: "#handwriting-transcription")
+        end
+      end
+
+      describe "with the feature flag off" do
+        let(:feature_flag) { false }
+
+        it "shows no tabs" do
+          render_inline described_class.new(work)
+          expect(page).not_to have_css(".nav-tabs")
+          expect(page).to have_css(".work-description")
+        end
       end
     end
 
-    describe "with the feature flag off" do
-      let(:feature_flag) { false }
+    describe "with more members than fit in one batch of thumbnails" do
+      let(:work) do
+        create(:public_work, members: [
+          create(:asset_with_faked_file, position: 1, transcription: "first page"),
+          create(:asset_with_faked_file, position: 2),
+          create(:asset_with_faked_file, position: 3, transcription: "last page")
+        ])
+      end
 
-      it "ignores a handwriting transcription" do
-        expect(component.has_transcription_or_translation?).to be false
+      it "shows the transcripts of all of them" do
+        render_inline described_class.new(work, members_per_batch: 2)
+
+        panel = page.find("#transcription", visible: :all)
+        expect(panel).to have_text(:all, "first page")
+        expect(panel).to have_text(:all, "Image 3")
+        expect(panel).to have_text(:all, "last page")
       end
     end
   end
