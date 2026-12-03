@@ -11,7 +11,7 @@ describe "Login with Oral Histories magic link", queue_adapter: :inline do
     fill_in :email, with: patron.email
     click_on "Send me a sign-in link"
 
-    expect(page).to have_text("A sign-in link for your Oral Histories requests has been emailed to #{patron.email}")
+    expect(page).to have_text("We've emailed a sign-in link and code to #{patron.email}.")
 
     mail = ActionMailer::Base.deliveries.find { |m| m.to == [patron.email] }
     expect(mail).to be_present
@@ -46,11 +46,11 @@ describe "Login with Oral Histories magic link", queue_adapter: :inline do
     end
 
     # logout
-    visit oral_history_requests_path
+    visit patron_account_path
     click_on "Sign out"
     # make sure we're really signed out
     expect(page).to have_text("You have been signed out")
-    visit oral_history_requests_path
+    visit patron_account_path
     expect(page).not_to have_selector("h2", text: "Oral History Requests")
     expect(page).to have_content("Please fill out your email address, and you will be emailed a sign-in link")
   end

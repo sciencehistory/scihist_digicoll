@@ -1,0 +1,20 @@
+<%# html fragment for JS replacement in modal, after emailing a sign-in link and code %>
+<%# locals: (message:, return_to: nil) %>
+
+<%= render Blacklight::System::ModalComponent.new do |component| %>
+  <% component.with_title do %>
+    Check Your Email
+  <% end %>
+
+  <% component.with_body do %>
+    <%# direct child of modal container, so CSS can make it full-width and flush with header %>
+    <div class="alert alert-success modal-flush-alert" role="alert">
+      <%= bi_check_circle_fill_svg %>
+      <%= message %>
+    </div>
+
+    <div class="modal-body">
+      <%= render "oral_history_sessions/code_form", return_to: return_to %>
+    </div>
+  <% end %>
+<% end %>
