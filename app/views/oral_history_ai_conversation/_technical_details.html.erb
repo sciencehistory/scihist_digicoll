@@ -5,7 +5,7 @@
   <li><b>Search:</b> Ahead of time, a Large Language Model (LLM) assigned coordinates to every section of each individual transcript; these coordinates represent what that passage is "about." Coordinates for passages on similar topics land close together, even if those excerpts use different words to describe the same ideas. Your question is also given coordinates, and the AI tool picks about a dozen transcript excerpts "closest" to it. Finding passages closest in meaning in the AI-generated coordinates can unearth hard to find pertinent excerpts, but the AI's idea of 'closest' won't always match yours, and it can miss relevant sections.</li>
   <li><b>Summarize:</b> A more powerful LLM AI reads the initially identified excerpts, filters them again to ensure they are relevant, and describes what they say, with citations.</li>
 </ol>
-<p>It looks at only the top handful of "matches" because the basic <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">"non-agentic RAG"</a> AI approach we are using can only consider a limited amount of text at once.</p>
+<p>It looks at only the top handful of "matches" because the basic <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">"RAG"</a> AI approach we are using can only consider a limited amount of text at once.</p>
 <p>Because of this basic approach, it can't give complete or exhaustive answers or summarize our entire collection; it can only find a handful of good relevant results. If there is interest, we could undertake additional development to increase the tool's power and reach.</p>
 
 <h2 class="h5">Tips for asking</h2>
@@ -36,7 +36,7 @@
     <a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank">Large Language Model (LLM)</a> technology, also known as "AI".
   The current implementation is a basic
   <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">Retrieval-augmented generation (RAG)</a>
-  implementation.</p>
+  implementation. This stage of implementation is not "agentic" or iterative, it's a simple RAG.</p>
 
 <p>An initial retrieval phase uses a semantic vector search using an <a href="https://www.cloudflare.com/learning/ai/what-are-embeddings/" target="_blank">embedding</a> model to identify around a dozen passages from our oral history transcripts that are likely to be of use to address the question. We currently use the <code><b><%= OralHistoryChunk::HUMAN_READABLE_EMBEDDING_MODEL_NAME %></b></code> embedding model.</p>
 
