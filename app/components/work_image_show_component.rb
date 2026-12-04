@@ -72,18 +72,6 @@ class WorkImageShowComponent < ApplicationComponent
     end
   end
 
-  def members_for_transcription_tabs
-    # We never have this state, so didn't write code to handle it. Currently we don't
-    # have any bredig-transcription-type works with more than 8 pages. If we do exceed
-    # batch size, have to figure out how to get what we need to transcripton tabs, perhaps
-    # change UX.
-    if has_transcription_or_translation? && total_count > members_per_batch
-      raise "We were not expecting and can not currently handle a Work that needs transcription tabs and has more than #{members_per_batch} members. This one (#{work.friendlier_id}) has #{total_count}"
-    end
-
-    ordered_viewable_members_scope
-  end
-
   def has_transcription_or_translation?
     # at least one 'english_translation' or 'transcription' -- or, if the
     # gemini_htr_transcripts_feature_flag is on, 'handwriting_transcription' --
