@@ -72,23 +72,11 @@ class WorkImageShowComponent < ApplicationComponent
     end
   end
 
-  def has_transcription_or_translation?
-    # at least one 'english_translation' or 'transcription' -- or, if the
-    # gemini_htr_transcripts_feature_flag is on, 'handwriting_transcription' --
-    # that is not NULL and not empty string
-    conditions = [
-      "NULLIF(json_attributes ->> 'english_translation', '') is not null",
-      "NULLIF(json_attributes ->> 'transcription', '') is not null"
-    ]
-    if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag)
-      conditions << "NULLIF(derived_metadata_jsonb ->> 'handwriting_transcription', '') is not null"
-    end
-
-    @has_transcription_or_translation ||= ordered_viewable_members_scope.
-      where(conditions.join(" OR ")).
-      exists?
+  # Wraps the description in tabs for each kind of text the members have. Gets its texts
+  # from the full members scope, not just the batch of thumbnails we load.
+  def transcription_tabs_component
+    @transcription_tabs_component ||= TranscriptionTabsComponent.new(work: work, members_scope: ordered_viewable_members_scope)
   end
-
 
   # We don't want the leaf_representative, we want the direct representative member
   # to pass to MemberImageComponent. This will be an additional SQL fetch to
