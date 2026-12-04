@@ -131,23 +131,25 @@ describe WorkImageShowComponent, type: :component do
     end
   end
 
-  describe "#has_transcription_or_translation?" do
+  describe "transcription tabs, with a handwriting transcription" do
     let(:work) do
-      create(:public_work, members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")])
+      create(:public_work,
+        members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")],
+        text_extraction_mode: "handwriting_transcription",
+        handwriting_transcription_request: Work::HandwritingTranscriptionRequest.new(status: "success"))
     end
-    let(:component) { described_class.new(work) }
 
     before do
       allow(ScihistDigicoll::Env).to receive(:lookup).and_call_original
       allow(ScihistDigicoll::Env).to receive(:lookup).with(:gemini_htr_transcripts_feature_flag).and_return(feature_flag)
-      render_inline component
     end
 
     describe "with the feature flag on" do
       let(:feature_flag) { true }
 
-      it "counts a handwriting transcription" do
-        expect(component.has_transcription_or_translation?).to be true
+      it "shows the AI Transcription tab" do
+        render_inline described_class.new(work)
+        expect(page).to have_link("AI Transcription", href: "#handwriting-transcription")
       end
 
       describe "but the transcription hidden from the public" do
@@ -157,18 +159,16 @@ describe WorkImageShowComponent, type: :component do
             suppress_handwriting_transcription_display: true
           )
         end
-
-        it "ignores the handwriting transcription" do
-          expect(component.has_transcription_or_translation?).to be false
-        end
       end
     end
 
     describe "with the feature flag off" do
       let(:feature_flag) { false }
 
-      it "ignores a handwriting transcription" do
-        expect(component.has_transcription_or_translation?).to be false
+      it "shows no tabs" do
+        render_inline described_class.new(work)
+        expect(page).not_to have_css(".nav-tabs")
+        expect(page).to have_css(".work-description")
       end
     end
   end
