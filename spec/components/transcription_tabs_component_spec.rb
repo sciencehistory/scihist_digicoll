@@ -16,7 +16,7 @@ describe TranscriptionTabsComponent, type: :component do
   end
 
   def render_tabs
-    render_inline(described_class.new(work: work, members: work.members.order(:position).to_a)) { "description content" }
+    render_inline(described_class.new(work: work, members_scope: work.members.order(:position))) { "description content" }
   end
 
   it "shows an AI Transcription tab next to the Transcription tab, with a warning and each page's text" do

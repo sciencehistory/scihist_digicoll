@@ -65,9 +65,9 @@
         <% if transcription_texts.length > 1 %>
           <h3 class="textual-separator text-page-separator">
           <%= link_to(
-            viewer_path(text_obj.asset.parent.friendlier_id, text_obj.asset.friendlier_id),
+            viewer_path(work.friendlier_id, text_obj.friendlier_id),
             data: MemberImageComponent.viewer_trigger_data_attrs(
-                member_id: text_obj.friendlier_id, work_id: text_obj.asset.parent&.friendlier_id
+                member_id: text_obj.friendlier_id, work_id: work.friendlier_id
           )) do %>
               <i class="fa fa-window-maximize" aria-hidden="true"></i>
               <%= text_obj.page_label %>
@@ -90,9 +90,9 @@
         <% if handwriting_transcription_texts.length > 1 %>
           <h3 class="textual-separator text-page-separator">
           <%= link_to(
-            viewer_path(text_obj.asset.parent.friendlier_id, text_obj.asset.friendlier_id),
+            viewer_path(work.friendlier_id, text_obj.friendlier_id),
             data: MemberImageComponent.viewer_trigger_data_attrs(
-                member_id: text_obj.friendlier_id, work_id: text_obj.asset.parent&.friendlier_id
+                member_id: text_obj.friendlier_id, work_id: work.friendlier_id
           )) do %>
               <i class="fa fa-window-maximize" aria-hidden="true"></i>
               <%= text_obj.page_label %>
@@ -126,9 +126,9 @@
         <% if translation_texts.length > 1 %>
           <h3 class="textual-separator text-page-separator">
             <%= link_to(
-                viewer_path(text_obj.asset.parent.friendlier_id, text_obj.asset.friendlier_id),
+                viewer_path(work.friendlier_id, text_obj.friendlier_id),
                 data: MemberImageComponent.viewer_trigger_data_attrs(
-                  member_id: text_obj.friendlier_id, work_id: text_obj.asset.parent&.friendlier_id
+                  member_id: text_obj.friendlier_id, work_id: work.friendlier_id
             )) do %>
               <i class="fa fa-window-maximize" aria-hidden="true"></i>
               <%= text_obj.page_label %>
