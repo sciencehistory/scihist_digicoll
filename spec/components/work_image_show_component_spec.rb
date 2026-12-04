@@ -112,6 +112,25 @@ describe WorkImageShowComponent, type: :component do
     end
   end
 
+  describe "transcription tabs, with more members than fit in one batch of thumbnails" do
+    let(:work) do
+      create(:public_work, members: [
+        create(:asset_with_faked_file, position: 1, transcription: "first page"),
+        create(:asset_with_faked_file, position: 2),
+        create(:asset_with_faked_file, position: 3, transcription: "last page")
+      ])
+    end
+
+    it "shows the transcripts of all of them" do
+      render_inline described_class.new(work, members_per_batch: 2)
+
+      panel = page.find("#transcription", visible: :all)
+      expect(panel).to have_text(:all, "first page")
+      expect(panel).to have_text(:all, "Image 3")
+      expect(panel).to have_text(:all, "last page")
+    end
+  end
+
   describe "#has_transcription_or_translation?" do
     let(:work) do
       create(:public_work, members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")])
