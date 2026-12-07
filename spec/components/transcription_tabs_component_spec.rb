@@ -8,7 +8,14 @@ describe TranscriptionTabsComponent, type: :component do
       create(:asset, handwriting_transcription: "Second page of handwriting")
     ]
   end
-  let(:work) { create(:public_work, members: members) }
+  let(:text_extraction_mode) { "handwriting_transcription" }
+  let(:handwriting_transcription_request) { Work::HandwritingTranscriptionRequest.new(status: "success") }
+  let(:work) do
+    create(:public_work,
+      members: members,
+      text_extraction_mode: text_extraction_mode,
+      handwriting_transcription_request: handwriting_transcription_request)
+  end
 
   before do
     allow(ScihistDigicoll::Env).to receive(:lookup).and_call_original
@@ -41,6 +48,33 @@ describe TranscriptionTabsComponent, type: :component do
       expect(page).to have_link("Transcription", exact: true)
       expect(page).not_to have_link("AI Transcription")
       expect(page).not_to have_css("#handwriting-transcription")
+    end
+  end
+
+  describe "with a request that failed" do
+    let(:handwriting_transcription_request) { Work::HandwritingTranscriptionRequest.new(status: "failure", error: "Gemini was down") }
+
+    it "still shows the transcripts the work has" do
+      render_tabs
+      expect(page).to have_link("AI Transcription", href: "#handwriting-transcription")
+    end
+  end
+
+  describe "with no request on record" do
+    let(:handwriting_transcription_request) { nil }
+
+    it "has no AI Transcription tab" do
+      render_tabs
+      expect(page).not_to have_link("AI Transcription")
+    end
+  end
+
+  describe "with the work not in handwriting_transcription mode" do
+    let(:text_extraction_mode) { "ocr" }
+
+    it "has no AI Transcription tab" do
+      render_tabs
+      expect(page).not_to have_link("AI Transcription")
     end
   end
 
