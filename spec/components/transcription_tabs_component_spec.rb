@@ -39,6 +39,34 @@ describe TranscriptionTabsComponent, type: :component do
     expect(panel).to have_text("Second page of handwriting")
   end
 
+  describe "database queries" do
+    def queries_while_rendering
+      work # create the work and members first, so we count only the component's queries
+      queries = []
+      callback = ->(*, payload) { queries << payload[:sql] unless payload[:name] == "SCHEMA" }
+      ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { render_tabs }
+      queries
+    end
+
+    it "fetches every kind of text in one query" do
+      queries = queries_while_rendering
+
+      expect(queries.length).to eq 1
+      expect(queries.first).to include("'handwriting_transcription'")
+    end
+
+    describe "with the work not in handwriting_transcription mode" do
+      let(:text_extraction_mode) { "ocr" }
+
+      it "leaves handwriting transcriptions out of that query" do
+        queries = queries_while_rendering
+
+        expect(queries.length).to eq 1
+        expect(queries.first).not_to include("'handwriting_transcription'")
+      end
+    end
+  end
+
   describe "with no handwriting transcriptions" do
     let(:members) { [create(:asset, transcription: "by a person")] }
 
