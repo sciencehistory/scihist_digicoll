@@ -6,8 +6,9 @@ class Work
   class TextPage
     attr_reader :friendlier_id, :image_number, :text
 
-    # Plucks just the friendlier_id and text of each member, straight from the database,
-    # so it works for any number of members without loading them as models.
+    # Plucks just the friendlier_id and texts of each member, straight from the database,
+    # in a single query for all the kinds of text asked for, so it works for any number of
+    # members without loading them as models.
     #
     # Members are numbered in order, we have nothing better to call them at present
     # than "Image 1", 'Image 2" etc  -- but maybe can do something more sophisticated later?
@@ -16,16 +17,27 @@ class Work
     # @param members_scope [ActiveRecord::Relation] ordered members of a work, perhaps
     #   already filtered to just the public ones or whatever.
     #
-    # @param accessor [Symbol] an Asset attr_json attribute: generally `:transcription`,
-    #    `:handwriting_transcription` or `:english_translation`.
-    def self.compile(members_scope, accessor:)
-      attr_def = Asset.attr_json_registry.fetch(accessor)
-      text_sql = Arel.sql("#{Asset.connection.quote_column_name(attr_def.container_attribute)} ->> #{Asset.connection.quote(attr_def.store_key)}")
+    # @param accessors [Array<Symbol>] Asset attr_json attributes: generally `:transcription`,
+    #    `:handwriting_transcription` and/or `:english_translation`.
+    #
+    # @return [Hash{Symbol => Array<TextPage>}] for each accessor, the pages that have that
+    #   text, in order; empty if none do.
+    def self.compile(members_scope, accessors:)
+      text_columns = accessors.collect do |accessor|
+        attr_def = Asset.attr_json_registry.fetch(accessor)
+        Arel.sql("#{Asset.connection.quote_column_name(attr_def.container_attribute)} ->> #{Asset.connection.quote(attr_def.store_key)}")
+      end
 
       # A scope with `includes` turns pluck into an eager-loading join, which would make
       # our columns ambiguous, so remove it.
-      members_scope.except(:includes).pluck(:friendlier_id, text_sql).each_with_index.filter_map do |(friendlier_id, text), i|
-        TextPage.new(friendlier_id: friendlier_id, image_number: i+1, text: text) if text.present?
+      rows = members_scope.except(:includes).pluck(:friendlier_id, *text_columns)
+
+      accessors.each_with_index.to_h do |accessor, column_index|
+        pages = rows.each_with_index.filter_map do |(friendlier_id, *texts), i|
+          text = texts[column_index]
+          TextPage.new(friendlier_id: friendlier_id, image_number: i+1, text: text) if text.present?
+        end
+        [accessor, pages]
       end
     end
 
