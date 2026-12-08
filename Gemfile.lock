@@ -86,7 +86,7 @@ GEM
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     afm (1.0.1)
-    alba (3.11.0)
+    alba (4.0.3)
     anonymous_loader (0.1.5)
       version_gem (~> 1.1, >= 1.1.17)
     ansi (1.6.1)
@@ -857,7 +857,7 @@ PLATFORMS
 DEPENDENCIES
   access-granted (~> 1.0)
   active_encode (~> 2.0)
-  alba (~> 3.1)
+  alba (~> 4.0)
   attr_json (~> 2.3)
   aws-sdk-bedrockruntime (~> 1.66)
   aws-sdk-cloudfront (~> 1.91)

@@ -45,7 +45,7 @@ gem "mail", ">= 2.8.0.rc1", "< 3"
 gem "net-protocol", "!= 0.2.0"
 
 gem "view_component", "~> 4.12"
-gem "alba", "~> 3.1" # for JSON serialization of models
+gem "alba", "~> 4.0" # for JSON serialization of models
 #  Scout is a monitoring tool we are experimenting with
 gem 'scout_apm'
 
@@ -232,8 +232,6 @@ end
 
 ##
 # Added by blacklight. Not sure why rsolr isn't just a BL dependency.
-  # We need RSolr 2.x to get faraday-based connection so we can customize
-  # middleware, so we customize dependency to require 2.x
   gem 'rsolr', '~> 2.4'
   # gem 'popper_js' #popper shouldn't be needed, it's already a dep of BL 4. PR to BL?
 
