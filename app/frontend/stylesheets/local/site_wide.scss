@@ -318,12 +318,32 @@ hr.brand {
 
 // alert text is dark, so generic black a:hover is barely a change; darker red for WCAG contrast on alert bg
 .alert-warning .alert-link:hover,
-.alert-info .alert-link:hover {
+.alert-info .alert-link:hover,
+.alert-light .alert-link:hover {
   color: $shi-red-4;
 }
 
-.ai-search-suggest-icon {
+// white circle with the icon centered in it. Sizes are in em (relative to the icon, which is fa-lg) so it scales
+// with text.
+i.ai-search-suggest-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid $shi-bg-gray-border;
+
   color: $shi-red;
+}
+
+// whole alert is a stretched link, so invert icon to dark red circle on hover, along with link text
+.alert:hover > i.ai-search-suggest-icon {
+  background-color: $shi-red-4;
+  border-color: $shi-red-4;
+  color: white;
 }
 
 // Add to a WRAPPER class around an image to add a video icon overlay
@@ -391,6 +411,13 @@ hr.brand {
 // default danger text color is too low contrast
 .alert-danger {
   color: $body-color !important;
+}
+
+// match our facet heading boxes (gray bg, gray border, body text; text contrast 13.7:1)
+.alert-light {
+  --bs-alert-color: #{$body-color};
+  --bs-alert-bg: #{$shi-bg-gray};
+  --bs-alert-border-color: #{$shi-bg-gray-border};
 }
 
 .full-x-bleed {
