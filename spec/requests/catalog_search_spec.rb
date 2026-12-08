@@ -5,6 +5,17 @@ describe CatalogController, type: :request, solr: true, queue_adapter: :test, in
     expect(response.code).to eq "406"
   end
 
+  describe "AI search suggestion" do
+    it "is shown when oral histories are over 30% of results" do
+      create(:public_work, department: "Center for Oral History")
+      create(:public_work)
+
+      get search_catalog_path
+
+      expect(response.body).to include("AI-assisted search")
+    end
+  end
+
   describe "legacy filters in URL params" do
     it "redirects &filter_public_domain=1" do
       get search_catalog_path("filter_public_domain": "1")
