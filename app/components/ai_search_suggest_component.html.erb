@@ -2,13 +2,8 @@
   <i class="fa fa-lightbulb-o fa-lg ai-search-suggest-icon" aria-hidden="true"></i>
 
   <div>
-    <% if search_limited_to_oral_histories? %>
-      This is a keyword search of our oral histories.
-    <% else %>
-      Results suggest our oral history collection may be of interest.
-    <% end %>
-    Consider our
-    <%= link_to "AI-assisted search of the Oral History Collection", oral_histories_collection_path(anchor: "tab=ai-search-tab-pane&anchor=collection-header"), class: "alert-link text-decoration-underline stretched-link" %> to uncover additional results.
+    Our
+    <%= link_to "AI-assisted search of the Oral History Collection", oral_histories_collection_path(anchor: "tab=ai-search-tab-pane&anchor=collection-header"), class: "alert-link text-decoration-underline stretched-link" %> may help uncover more results of interest for your search.
   </div>
 
   <button type="button" class="btn-close ms-auto position-relative z-2" data-bs-dismiss="alert" aria-label="Close"></button>
