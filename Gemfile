@@ -232,7 +232,7 @@ end
 
 ##
 # Added by blacklight. Not sure why rsolr isn't just a BL dependency.
-  gem 'rsolr', '~> 2.4'
+  gem 'rsolr', '~> 3.0'
   # gem 'popper_js' #popper shouldn't be needed, it's already a dep of BL 4. PR to BL?
 
   # Used only for autocomplete, which we aren't currently using.
