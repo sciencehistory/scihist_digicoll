@@ -1,0 +1,63 @@
+require 'rails_helper'
+
+describe AiSearchSuggestComponent, type: :component do
+  let(:params) { ActionController::Parameters.new }
+  let(:search_state) do
+    Blacklight::SearchState.new(params, CatalogController.blacklight_config)
+  end
+
+  let(:oh_count) { 20 }
+  let(:solr_response) do
+    Blacklight::Solr::Response.new(
+      {
+        "response" => { "numFound" => 100, "docs" => [] },
+        "facet_counts" => { "facet_fields" => { "department_facet" => ["Center for Oral History", oh_count, "Library", 100 - oh_count] } }
+      },
+      {},
+      blacklight_config: CatalogController.blacklight_config
+    )
+  end
+
+  describe "with Oral histories genre selected" do
+    let(:params) { ActionController::Parameters.new(f: { genre_facet: ["Oral histories"] }) }
+
+    it "renders suggestion linking to oral histories" do
+      render_inline(described_class.new(search_state: search_state))
+
+      expected_path = Rails.application.routes.url_helpers.collection_path(ScihistDigicoll::Env.lookup!(:oral_history_collection_id))
+      expect(page).to have_css("a[href^='#{expected_path}']", text: "AI-assisted search")
+    end
+  end
+
+  describe "with other genre selected and under 30% oral history results" do
+    let(:params) { ActionController::Parameters.new(f: { genre_facet: ["Photographs"] }) }
+
+    it "renders nothing" do
+      render_inline(described_class.new(search_state: search_state, solr_response: solr_response))
+
+      expect(page.text).to be_blank
+    end
+  end
+
+  describe "with oral history over 30% of results, solr_response defaulting from controller" do
+    let(:oh_count) { 40 }
+
+    it "renders suggestion" do
+      vc_test_controller.instance_variable_set(:@response, solr_response)
+
+      render_inline(described_class.new(search_state: search_state))
+
+      expect(page).to have_css("a", text: "AI-assisted search")
+    end
+  end
+
+  it "raises ArgumentError if search_state or solr_response can't be found" do
+    expect {
+      render_inline(described_class.new(solr_response: solr_response))
+    }.to raise_error(ArgumentError, /must pass in search_state/)
+
+    expect {
+      render_inline(described_class.new(search_state: search_state))
+    }.to raise_error(ArgumentError, /must pass in solr_response/)
+  end
+end

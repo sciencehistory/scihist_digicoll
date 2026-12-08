@@ -316,6 +316,16 @@ hr.brand {
   }
 }
 
+// alert text is dark, so generic black a:hover is barely a change; darker red for WCAG contrast on alert bg
+.alert-warning .alert-link:hover,
+.alert-info .alert-link:hover {
+  color: $shi-red-4;
+}
+
+.ai-search-suggest-icon {
+  color: $shi-red;
+}
+
 // Add to a WRAPPER class around an image to add a video icon overlay
 .img-wrapper-video-icon {
   position: relative;
