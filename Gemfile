@@ -216,7 +216,7 @@ group :test do
   gem 'capybara-screenshot'
   gem 'factory_bot_rails'
   gem "database_cleaner", "~> 2.0"
-  gem "webmock", "~> 3.5"
+  gem "webmock", "~> 4.0"
   gem "db-query-matchers", "< 2.0"
   gem 'rails-controller-testing'
   gem 'axe-core-rspec', "~> 4.3" # accessibilty testing
