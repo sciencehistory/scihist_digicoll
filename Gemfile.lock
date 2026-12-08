@@ -144,7 +144,7 @@ GEM
     bcrypt (3.1.22)
     bigdecimal (3.3.1)
     bindex (0.8.1)
-    blacklight (9.1.0)
+    blacklight (9.3.0)
       globalid
       i18n (>= 1.7.0)
       jbuilder (~> 2.7)
@@ -867,7 +867,7 @@ DEPENDENCIES
   aws-sdk-s3 (~> 1.208)
   axe-core-rspec (~> 4.3)
   barnes (~> 1.0)
-  blacklight (~> 9.1.0)
+  blacklight (~> 9.3.0)
   blacklight_range_limit (~> 9.3.0)
   bootsnap (>= 1.4.4)
   bootstrap4-kaminari-views
