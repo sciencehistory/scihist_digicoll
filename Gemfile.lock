@@ -780,12 +780,12 @@ GEM
       date
     timeout (0.6.1)
     trailblazer-option (0.1.2)
-    traject (3.9.1)
+    traject (3.10.0)
       base64
       concurrent-ruby (>= 0.8.0)
       csv
       dot-properties (>= 0.1.1)
-      hashie (>= 3.1, < 6)
+      hashie (>= 3.1, < 7)
       http (>= 3.0, < 7)
       httpclient (~> 2.5)
       httpx (~> 1.4)
