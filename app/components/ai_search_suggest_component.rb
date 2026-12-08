@@ -16,7 +16,12 @@ class AiSearchSuggestComponent < ApplicationComponent
     @solr_response = solr_response
   end
 
+  DISMISS_COOKIE = "hide_ai_search_suggest"
+
   def render?
+    # if they dismissed this suggestion, we remember for 4 days and don't show again
+    return false if controller.request.cookies[DISMISS_COOKIE].present?
+
     search_limited_to_oral_histories? || mostly_oral_histories_in_results?
   end
 
