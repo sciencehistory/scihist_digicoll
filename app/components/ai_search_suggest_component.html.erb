@@ -1,4 +1,4 @@
-<div class="alert alert-light py-2 d-flex align-items-center gap-3" role="note">
+<div class="alert alert-light py-2 d-flex align-items-center gap-3" role="note" data-ai-search-suggest-alert>
   <i class="fa fa-lightbulb-o fa-lg ai-search-suggest-icon" aria-hidden="true"></i>
 
   <div>
@@ -10,4 +10,6 @@
     Consider our
     <%= link_to "AI-assisted search of the Oral History Collection", oral_histories_collection_path(anchor: "tab=ai-search-tab-pane&anchor=collection-header"), class: "alert-link text-decoration-underline stretched-link" %> to uncover additional results.
   </div>
+
+  <button type="button" class="btn-close ms-auto position-relative z-2" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
