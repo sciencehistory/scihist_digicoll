@@ -29,8 +29,6 @@ gem "sinatra", ">= 4.0"
 # After updating, you always need to run `bundle exec vite upgrade` to update JS packages to match
 # among other things.
 gem "vite_rails", "~> 3.0"
-# rack-proxy 1.x adds an SSRF guard that 502s vite_ruby's Host-derived dev-server proxy
-gem "rack-proxy", "~> 0.7"
 
 # mail is a rails dependency, opt into 2.8.0.rc1 pre-release for ruby 3.1 compat,
 # this line is no longer needed once 2.8.0 final is released:
@@ -45,7 +43,7 @@ gem "mail", ">= 2.8.0.rc1", "< 3"
 gem "net-protocol", "!= 0.2.0"
 
 gem "view_component", "~> 4.12"
-gem "alba", "~> 3.1" # for JSON serialization of models
+gem "alba", "~> 4.0" # for JSON serialization of models
 #  Scout is a monitoring tool we are experimenting with
 gem 'scout_apm'
 
@@ -58,7 +56,7 @@ gem 'scout_apm'
 # NOTE ALSO: We are using `blacklight-frontend` JS NPM package, updating blacklight
 # version may require an update with yarn to `blacklight-frontend`, has to be
 # checked manually.
-gem "blacklight", "~> 9.1.0"
+gem "blacklight", "~> 9.3.0"
 gem "blacklight_range_limit", "~> 9.3.0" # version no longer sync'd with blacklight, not sure how we tell what version works with what version of BL
 
 # for some code to deal with transcoding video, via AWS MediaConvert
@@ -216,7 +214,7 @@ group :test do
   gem 'capybara-screenshot'
   gem 'factory_bot_rails'
   gem "database_cleaner", "~> 2.0"
-  gem "webmock", "~> 3.5"
+  gem "webmock", "~> 4.0"
   gem "db-query-matchers", "< 2.0"
   gem 'rails-controller-testing'
   gem 'axe-core-rspec', "~> 4.3" # accessibilty testing
@@ -232,9 +230,7 @@ end
 
 ##
 # Added by blacklight. Not sure why rsolr isn't just a BL dependency.
-  # We need RSolr 2.x to get faraday-based connection so we can customize
-  # middleware, so we customize dependency to require 2.x
-  gem 'rsolr', '~> 2.4'
+  gem 'rsolr', '~> 3.0'
   # gem 'popper_js' #popper shouldn't be needed, it's already a dep of BL 4. PR to BL?
 
   # Used only for autocomplete, which we aren't currently using.
