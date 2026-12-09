@@ -5,6 +5,7 @@
 #
 class AiSearchSuggestComponent < ApplicationComponent
   OH_SHARE_THRESHOLD = 0.30
+  OH_DEPARTMENT = CollectionShowController::ORAL_HISTORY_DEPARTMENT_VALUE
 
   delegate :oral_histories_collection_path, to: :helpers
 
@@ -22,7 +23,7 @@ class AiSearchSuggestComponent < ApplicationComponent
     # if they dismissed this suggestion, we remember for 4 days and don't show again
     return false if controller.request.cookies[DISMISS_COOKIE].present?
 
-    search_limited_to_oral_histories? || mostly_oral_histories_in_results?
+    search_limited_to_oral_histories? || (mostly_oral_histories_in_results? && oral_history_on_page?)
   end
 
   # lazy, helpers only available once rendering starts. (controller.search_state is private)
@@ -54,7 +55,7 @@ class AiSearchSuggestComponent < ApplicationComponent
 
     collection = helpers.collection
     collection.friendlier_id == ScihistDigicoll::Env.lookup(:oral_history_collection_id) ||
-      collection.department == CollectionShowController::ORAL_HISTORY_DEPARTMENT_VALUE
+      collection.department == OH_DEPARTMENT
   end
 
   # Use Department rather than Genre facet counts: facet responses are truncated to the top 6 values,
@@ -63,9 +64,14 @@ class AiSearchSuggestComponent < ApplicationComponent
     return false if solr_response.total.zero?
 
     item = solr_response.aggregations["department_facet"]&.items&.find do |i|
-      i.value == CollectionShowController::ORAL_HISTORY_DEPARTMENT_VALUE
+      i.value == OH_DEPARTMENT
     end
 
     (item&.hits || 0).to_f / solr_response.total > OH_SHARE_THRESHOLD
+  end
+
+  # Models are bulk-loaded onto solr documents by kithe (SearchServiceBulkLoad), so no extra queries.
+  def oral_history_on_page?
+    solr_response.documents.any? { |doc| doc.model.try(:department) == OH_DEPARTMENT }
   end
 end
