@@ -213,7 +213,7 @@ class WorkIndexer < Kithe::Indexer
       # Manual transcription, OCR, ASR, whatever
       if rec.language == ['English']
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat handwriting_transcriptions(rec)
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end
@@ -230,7 +230,7 @@ class WorkIndexer < Kithe::Indexer
       if rec.language == ['German']
         # Index the transcription and OCR here if the work is entirely in German.
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat handwriting_transcriptions(rec)
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end
@@ -243,7 +243,7 @@ class WorkIndexer < Kithe::Indexer
       entirely_in_german  = (rec.language == ['German'])
       unless entirely_in_english || entirely_in_german
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat handwriting_transcriptions(rec)
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end
@@ -310,6 +310,13 @@ class WorkIndexer < Kithe::Indexer
     work.members.sort_by { |m| m.position || 0 }.map do |mem|
       mem.asset? && mem.published?.presence && mem.send(string_property).presence
     end.compact
+  end
+
+  # Gemini handwriting transcriptions, unless staff have hidden this work's from the public.
+  def handwriting_transcriptions(work)
+    return [] if work.suppress_handwriting_transcription_display
+
+    get_string_from_each_published_member(work, :handwriting_transcription)
   end
 
   def ocr_text(hocr)

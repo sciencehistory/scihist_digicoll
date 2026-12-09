@@ -21,9 +21,11 @@ class TranscriptionTabsComponent < ApplicationComponent
   end
 
   # Empty unless the gemini_htr_transcripts_feature_flag is on, so the AI Transcription
-  # tab isn't shown to the public until we're ready.
+  # tab isn't shown to the public until we're ready; and empty if staff have hidden
+  # this work's transcription.
   def handwriting_transcription_texts
-    @handwriting_transcription_texts ||= if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag)
+    @handwriting_transcription_texts ||= if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) &&
+                                            !work.suppress_handwriting_transcription_display
       Work::TextPage.compile(members, accessor: :handwriting_transcription)
     else
       []

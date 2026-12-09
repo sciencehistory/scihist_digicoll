@@ -4,6 +4,13 @@
   <div class="card-body">
     <p><%= status_message %></p>
 
+    <% if work.suppress_handwriting_transcription_display %>
+      <p>
+        <i class="fa fa-eye-slash" aria-hidden="true"></i>
+        The transcript is hidden from the public, on the work page and in search.
+      </p>
+    <% end %>
+
     <% if formatted_start_time %>
       <p>Started: <%= formatted_start_time %></p>
     <% end %>
@@ -50,6 +57,20 @@
       <%= link_to "Go to transcript",
             work_path(work, anchor: "tab=handwriting-transcription"),
             class: "btn btn-outline-success" %>
+    <% end %>
+
+    <% if offer_suppression_toggle? %>
+      <% if work.suppress_handwriting_transcription_display %>
+        <%= link_to "Show transcript to the public",
+              suppress_handwriting_transcription_display_admin_work_path(work),
+              method: :delete,
+              class: "btn btn-outline-secondary #{'disabled' unless can?(:update, work)}" %>
+      <% else %>
+        <%= link_to "Hide transcript from the public",
+              suppress_handwriting_transcription_display_admin_work_path(work),
+              method: :post,
+              class: "btn btn-outline-secondary #{'disabled' unless can?(:update, work)}" %>
+      <% end %>
     <% end %>
 
     <% if offer_new_request? %>
