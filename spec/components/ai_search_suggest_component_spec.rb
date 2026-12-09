@@ -7,15 +7,19 @@ describe AiSearchSuggestComponent, type: :component do
   end
 
   let(:oh_count) { 20 }
+  # departments of docs on the current page; models are attached below, as kithe bulk-loads them
+  let(:page_departments) { ["Center for Oral History"] }
   let(:solr_response) do
     Blacklight::Solr::Response.new(
       {
-        "response" => { "numFound" => 100, "docs" => [] },
+        "response" => { "numFound" => 100, "docs" => page_departments.each_index.map { |i| { "id" => "doc#{i}" } } },
         "facet_counts" => { "facet_fields" => { "department_facet" => ["Center for Oral History", oh_count, "Library", 100 - oh_count] } }
       },
       {},
       blacklight_config: CatalogController.blacklight_config
-    )
+    ).tap do |response|
+      response.documents.zip(page_departments) { |doc, dept| doc.model = build(:work, department: dept) }
+    end
   end
 
   describe "with Oral histories genre selected" do
@@ -48,6 +52,19 @@ describe AiSearchSuggestComponent, type: :component do
       render_inline(described_class.new(search_state: search_state))
 
       expect(page).to have_css("a", text: "AI-assisted search")
+    end
+  end
+
+  describe "with oral history over 30% of results but none on this page" do
+    let(:oh_count) { 40 }
+    let(:page_departments) { ["Library"] }
+
+    it "renders nothing" do
+      vc_test_controller.instance_variable_set(:@response, solr_response)
+
+      render_inline(described_class.new(search_state: search_state))
+
+      expect(page.text).to be_blank
     end
   end
 
