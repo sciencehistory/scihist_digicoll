@@ -162,6 +162,28 @@ describe WorkIndexer do
           expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Synchronized audio", "Transcript"])
         end
       end
+
+      describe "with timestamped extracted paragraph container" do
+        let(:work) { build(:oral_history_work, :with_extracted_paragraph_container, format: ['text', 'sound']) }
+
+        it "has synchronized audio" do
+          output_hash = WorkIndexer.new.map_record(work)
+          expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Synchronized audio", "Transcript"])
+        end
+      end
+
+      describe "with extracted paragraph container without timestamps" do
+        let(:work) do
+          build(:oral_history_work, :with_extracted_paragraph_container, format: ['text', 'sound']).tap do |w|
+            w.oral_history_content.extracted_paragraph_container.paragraphs.each { |p| p.included_timestamps = [] }
+          end
+        end
+
+        it "does not have synchronized audio" do
+          output_hash = WorkIndexer.new.map_record(work)
+          expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Transcript"])
+        end
+      end
     end
   end
 

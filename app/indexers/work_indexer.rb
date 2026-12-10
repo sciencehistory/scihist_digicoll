@@ -135,13 +135,13 @@ class WorkIndexer < Kithe::Indexer
     # don't currently have architecture to efficiently access whether there are actually any
     # children of audio type, so we just count on 'format' being set appropriately.
     #
-    # For OHMS transcript, we can actually check directly.
+    # For synchronized transcript (OHMS, or timestamped PDF extraction), we can check directly.
     to_field "oh_feature_facet" do |rec, acc|
       if rec.is_oral_history?
         acc << "Audio recording" if rec.format&.include?("sound")
         acc << "Transcript" if rec.format&.include?("text")
 
-        if rec.oral_history_content && (rec.oral_history_content.has_ohms_transcript?  || rec.oral_history_content.has_ohms_index?)
+        if rec.oral_history_content&.has_synchronized_transcript?
           acc << "Synchronized audio"
         end
       end
