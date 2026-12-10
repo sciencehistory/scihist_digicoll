@@ -6,7 +6,9 @@ describe AiSearchSuggestComponent, type: :component do
     Blacklight::SearchState.new(params, CatalogController.blacklight_config)
   end
 
-  let(:oh_count) { 20 }
+  # out of 100 total results, relative to the component's threshold
+  let(:threshold_pct) { (described_class::OH_SHARE_THRESHOLD * 100).round }
+  let(:oh_count) { threshold_pct - 10 }
   # departments of docs on the current page; models are attached below, as kithe bulk-loads them
   let(:page_departments) { ["Center for Oral History"] }
   let(:solr_response) do
@@ -33,7 +35,7 @@ describe AiSearchSuggestComponent, type: :component do
     end
   end
 
-  describe "with other genre selected and under 30% oral history results" do
+  describe "with other genre selected and oral history results under threshold" do
     let(:params) { ActionController::Parameters.new(f: { genre_facet: ["Photographs"] }) }
 
     it "renders nothing" do
@@ -43,8 +45,8 @@ describe AiSearchSuggestComponent, type: :component do
     end
   end
 
-  describe "with oral history over 30% of results, solr_response defaulting from controller" do
-    let(:oh_count) { 40 }
+  describe "with oral history over threshold share of results, solr_response defaulting from controller" do
+    let(:oh_count) { threshold_pct + 10 }
 
     it "renders suggestion" do
       vc_test_controller.instance_variable_set(:@response, solr_response)
@@ -55,8 +57,8 @@ describe AiSearchSuggestComponent, type: :component do
     end
   end
 
-  describe "with oral history over 30% of results but none on this page" do
-    let(:oh_count) { 40 }
+  describe "with oral history over threshold share of results but none on this page" do
+    let(:oh_count) { threshold_pct + 10 }
     let(:page_departments) { ["Library"] }
 
     it "renders nothing" do
