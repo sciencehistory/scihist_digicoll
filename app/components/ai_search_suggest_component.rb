@@ -4,7 +4,7 @@
 # Component is only conditionally displayed when we decide it's an appropriate suggestion.
 #
 class AiSearchSuggestComponent < ApplicationComponent
-  OH_SHARE_THRESHOLD = 0.36
+  OH_SHARE_THRESHOLD = 0.42
   OH_DEPARTMENT = CollectionShowController::ORAL_HISTORY_DEPARTMENT_VALUE
 
   delegate :oral_histories_collection_path, to: :helpers
