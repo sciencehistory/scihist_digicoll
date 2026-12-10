@@ -86,6 +86,11 @@ class OralHistoryContent
       return container
     end
 
+    # true if any paragraph has a timestamp, ie transcript is synchronized with audio
+    def has_timestamps?
+      (paragraphs || []).any? { |p| p.included_timestamps.present? }
+    end
+
     # our sources are the PDF itself and the audio file start times, so
     # use those as fingerprint.
     def source_fingerprint
