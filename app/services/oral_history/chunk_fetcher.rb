@@ -5,7 +5,7 @@ module OralHistory
   # Can also use fancy SQL to limit to only so many per document, and add
   # other constraints.
   class ChunkFetcher
-    ACCESS_LIMITS = %i{immediate_ohms_only immediate_only immediate_or_automatic} + [nil] # symbols
+    ACCESS_LIMITS = %i{immediate_only immediate_or_automatic} + [nil] # symbols
 
     attr_reader :top_k, :question_embedding, :max_per_interview, :oversample_factor, :access_limit
     attr_reader :exclude_oral_history_chunk_ids, :exclude_oral_history_content_ids
@@ -89,9 +89,6 @@ module OralHistory
       # Apply any limits to certain OH's
       #
       case access_limit
-      when :immediate_ohms_only
-        # right now all OHMS are immediate, so.
-        relation = relation.joins(:oral_history_content).merge(OralHistoryContent.with_ohms).merge(OralHistoryContent.availability_direct)
       when :immediate_only
         relation = relation.joins(:oral_history_content).merge(OralHistoryContent.availability_direct)
       when :immediate_or_automatic
