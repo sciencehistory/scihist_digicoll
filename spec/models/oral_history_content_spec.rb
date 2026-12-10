@@ -207,14 +207,6 @@ describe OralHistoryContent do
     let_it_be(:immediate_oh) { create(:oral_history_work, :public_files, title: "Public OH") }
     let_it_be(:embargoed_oh) { create(:oral_history_work, :available_by_request, title: "Embargoed OH", availability_mode: "embargoed") }
 
-    it "fetches ohms" do
-      results = OralHistoryContent.with_ohms.to_a
-
-      expect(results).to include(ohms_oh.oral_history_content)
-
-      expect(results).not_to include(immediate_oh.oral_history_content)
-    end
-
     it "fetches all except fully embargoed" do
       results = OralHistoryContent.all_except_fully_embargoed.to_a
 

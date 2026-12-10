@@ -8,11 +8,11 @@ module OralHistory
   #
   # @example  CategoryWithChunksCount.new(category: :immediate_only).fetch_count
   class CategoryWithChunksCount
-    VALID_CATEGORIES = [:immediate_ohms_only, :immediate_only, :immediate_or_automatic, :all]
+    VALID_CATEGORIES = [:immediate_only, :immediate_or_automatic, :all]
 
     attr_reader :category, :cache_expires_in
 
-    # @param category [Symbol] [:immediate_ohms_only, :immediate_only, :immediate_or_automatic, :all]
+    # @param category [Symbol] [:immediate_only, :immediate_or_automatic, :all]
     #
     # @param cache_expires_in [Integer] seconds, defaults to 12.hours, set to false to disable caching,
     #   which you don't want to do really.
@@ -48,8 +48,6 @@ module OralHistory
 
     def scope_for_category
       case category
-      when :immediate_ohms_only
-        valid_chunks_scope.with_ohms
       when :immediate_only
         valid_chunks_scope.availability_direct
       when :immediate_or_automatic
