@@ -22,25 +22,35 @@ class TranscriptionTabsComponent < ApplicationComponent
   end
 
   def handwriting_transcription_texts
-      texts_by_accessor.fetch(:handwriting_transcription, [])
+    texts_by_accessor.fetch(:handwriting_transcription, [])
   end
 
   def translation_texts
     texts_by_accessor[:english_translation]
   end
 
+
   private
+
+
+  # We always want to show transcription and translation texts.
+  # Handwriting transcripts, though, are only fetched if:
+  #    the feature flag is turned on
+  #    this work is in handwriting transcription mode
+  #    the work has an existing handwriting transcription request present
+  #    a user has not suppressed the display of the handwriting transcription.
+  def fetch_handwriting_transcription_texts?
+    ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) &&
+      work.handwriting_transcription_mode? &&
+      work.handwriting_transcription_request.present? &&
+      !work.suppress_handwriting_transcription_display
+  end
 
   # Every kind of text the tabs might show, fetched in one query.
   def texts_by_accessor
     @texts_by_accessor ||= begin
       accessors = [:transcription, :english_translation]
-      if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) &&
-          work.handwriting_transcription_mode? &&
-          work.handwriting_transcription_request.present? &&
-          !work.suppress_handwriting_transcription_display
-        accessors << :handwriting_transcription
-      end
+      accessors << :handwriting_transcription if fetch_handwriting_transcription_texts?
       Work::TextPage.compile(members_scope, accessors: accessors)
     end
   end
