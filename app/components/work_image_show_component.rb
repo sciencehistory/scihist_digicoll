@@ -81,7 +81,7 @@ class WorkImageShowComponent < ApplicationComponent
       raise "We were not expecting and can not currently handle a Work that needs transcription tabs and has more than #{members_per_batch} members. This one (#{work.friendlier_id}) has #{total_count}"
     end
 
-    limited_ordered_viewable_members
+    ordered_viewable_members_scope
   end
 
   def has_transcription_or_translation?
