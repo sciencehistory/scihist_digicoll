@@ -10,11 +10,13 @@ describe TranscriptionTabsComponent, type: :component do
   end
   let(:text_extraction_mode) { "handwriting_transcription" }
   let(:handwriting_transcription_request) { Work::HandwritingTranscriptionRequest.new(status: "success") }
+  let(:suppress_handwriting_transcription_display) { false }
   let(:work) do
     create(:public_work,
       members: members,
       text_extraction_mode: text_extraction_mode,
-      handwriting_transcription_request: handwriting_transcription_request)
+      handwriting_transcription_request: handwriting_transcription_request,
+      suppress_handwriting_transcription_display: suppress_handwriting_transcription_display)
   end
 
   before do
@@ -107,7 +109,7 @@ describe TranscriptionTabsComponent, type: :component do
   end
 
   describe "with the handwriting transcription hidden from the public" do
-    let(:work) { create(:public_work, members: members, suppress_handwriting_transcription_display: true) }
+    let(:suppress_handwriting_transcription_display) { true }
 
     it "has no AI Transcription tab, but still shows the transcription by a person" do
       render_tabs
