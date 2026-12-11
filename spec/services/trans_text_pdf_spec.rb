@@ -68,6 +68,24 @@ describe TransTextPdf do
     end
   end
 
+  describe "work with a source PDF" do
+    let(:work) do
+      create(:public_work, :with_complete_metadata,
+        members: [
+          create(:asset_with_faked_source_pdf, position: 1),
+          create(:asset_with_faked_file, position: 2, transcription: "first page"),
+          create(:asset_with_faked_file, position: 3, transcription: "second page")
+        ]
+      )
+    end
+
+    let(:html_obj) { Nokogiri::HTML(TransTextPdf.new(work, mode: :transcription).content_html) }
+
+    it "leaves the source PDF out of the image numbers, as the work page does" do
+      expect(html_obj.css("h3").map(&:text)).to eq(["Image 1", "Image 2"])
+    end
+  end
+
   describe "html formatting and sanitization" do
     let(:work) do
       create(:public_work, :with_complete_metadata,
