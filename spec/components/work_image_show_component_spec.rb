@@ -132,11 +132,13 @@ describe WorkImageShowComponent, type: :component do
   end
 
   describe "transcription tabs, with a handwriting transcription" do
+    let(:suppress_handwriting_transcription_display) { false }
     let(:work) do
       create(:public_work,
         members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")],
         text_extraction_mode: "handwriting_transcription",
-        handwriting_transcription_request: Work::HandwritingTranscriptionRequest.new(status: "success"))
+        handwriting_transcription_request: Work::HandwritingTranscriptionRequest.new(status: "success"),
+        suppress_handwriting_transcription_display: suppress_handwriting_transcription_display)
     end
 
     before do
@@ -153,11 +155,12 @@ describe WorkImageShowComponent, type: :component do
       end
 
       describe "but the transcription hidden from the public" do
-        let(:work) do
-          create(:public_work,
-            members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")],
-            suppress_handwriting_transcription_display: true
-          )
+        let(:suppress_handwriting_transcription_display) { true }
+
+        it "shows no tabs, since there's nothing else to show" do
+          render_inline described_class.new(work)
+          expect(page).not_to have_css(".nav-tabs")
+          expect(page).to have_css(".work-description")
         end
       end
     end
