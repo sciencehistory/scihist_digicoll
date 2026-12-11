@@ -1,14 +1,11 @@
 // Renders Cloudflare Turnstile into patron form placeholders
 //
-// Invokved on page load and Blacklight modal event, so to look for a data-trigger='scihist-auto-cf-turnstile
-// in modal or original page load. If found, we invoke Turnstile using Turnstile explict rendering
-// for after-page-load.
-//
-// So can be used to add turnstile protection to forms that will appear adn be submitted within
-// blacklight modals.
+// Looks for a data-trigger='scihist-auto-cf-turnstile' placeholder, but only renders it
+// (loading Cloudflare's script) on first focus inside its form, so pages where the form
+// is never used (eg hidden tab on home page) never load Turnstile. A delegated listener
+// on document also covers forms that arrive later, eg in blacklight modals.
 //
 // Server side logic is in TurnstileFormProtection.
-import domready from 'domready';
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const SELECTOR = "[data-trigger='scihist-auto-cf-turnstile']:not([data-turnstile-rendered])";
@@ -26,30 +23,45 @@ function loadTurnstileScript() {
   return scriptLoaded;
 }
 
-function renderTurnstiles() {
-  if (!document.querySelector(SELECTOR)) return;
+function renderTurnstile(el) {
+  el.dataset.turnstileRendered = "true";
+  const form = el.closest("form");
+  let ready = false, waiting = false, interactive = false, submitter = null;
+
+  // token ready, or gave up: let submit through, re-sending any held one (server shows any error)
+  const release = () => {
+    ready = true;
+    if (waiting) {
+      waiting = false;
+      form.requestSubmit(submitter);
+    }
+  };
+
+  // hold submits until token; stopPropagation keeps eg blacklight modal handler from submitting
+  form.addEventListener("submit", (event) => {
+    if (ready) return;
+    event.preventDefault();
+    event.stopPropagation();
+    // give up waiting, unless user is being asked to complete a visible challenge
+    if (!waiting) setTimeout(() => interactive || release(), 5000);
+    waiting = true;
+    submitter = event.submitter;
+  });
 
   loadTurnstileScript().then(() => {
-    document.querySelectorAll(SELECTOR).forEach((el) => {
-      el.dataset.turnstileRendered = "true";
-
-      // submit waits for a token; disabled only once rendered, so a failed script load never sticks
-      const submits = el.closest("form")?.querySelectorAll("[type='submit']") || [];
-      const setSubmitsDisabled = (disabled) => submits.forEach((button) => { button.disabled = disabled; });
-      setSubmitsDisabled(true);
-
-      window.turnstile.render(el, {
-        sitekey: el.dataset.sitekey,
-        // invisible unless Cloudflare needs user interaction; then add spacing around it
-        appearance: "interaction-only",
-        "before-interactive-callback": () => el.classList.add("my-3"),
-        callback: () => setSubmitsDisabled(false),
-        "expired-callback": () => setSubmitsDisabled(true),
-        "error-callback": () => setSubmitsDisabled(false) // let server show its error message
-      });
+    window.turnstile.render(el, {
+      sitekey: el.dataset.sitekey,
+      // invisible unless Cloudflare needs user interaction; then add spacing around it
+      appearance: "interaction-only",
+      "before-interactive-callback": () => { interactive = true; el.classList.add("my-3"); },
+      callback: release,
+      "expired-callback": () => { ready = false; }, // turnstile auto-refreshes
+      "error-callback": release
     });
-  });
+  }).catch(release);
 }
 
-domready(renderTurnstiles);
-document.addEventListener("loaded.blacklight.blacklight-modal", renderTurnstiles);
+document.addEventListener("focusin", (event) => {
+  const el = event.target.closest?.("form")?.querySelector(SELECTOR);
+  if (el) renderTurnstile(el);
+});
