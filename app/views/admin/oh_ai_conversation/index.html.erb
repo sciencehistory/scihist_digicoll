@@ -1,6 +1,6 @@
 <h1>Oral History AI Conversation Log</h1>
 
-<%= link_to "Ask New Question", new_oral_history_ai_conversation_path, class: "btn btn-brand-main" %>
+<%= link_to "Ask New Question", oral_histories_collection_path(anchor: "tab=ai-search-tab-pane"), class: "btn btn-brand-main" %>
 
 <%= simple_form_for("", url: admin_oh_ai_conversations_path, method: :get) do |f| %>
   <div class="input-group mb-2 mt-5">
