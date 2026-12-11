@@ -32,15 +32,17 @@
 
   <%= simple_form_for :"", url: oral_history_ai_conversation_index_path, method: :post do |f| %>
 
-    <%= f.text_area :q, class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3 %>
+    <%= f.text_area :q, value: params[:q], class: "form-control text mb-3", data: { ai_conversation_q: true }, required: true, rows: 3 %>
 
-    <div class="d-flex justify-content-end">
+    <%= render "turnstile_form_protection" %>
+
+    <div class="d-flex justify-content-end mb-3">
       <%= f.button :submit, "Ask", class: "btn btn-brand-main" %>
     </div>
 
 
     <div>
-      <%= f.input :include_restricted, as: :boolean, input_html: { checked: true },
+      <%= f.input :include_restricted, as: :boolean, input_html: { checked: params.fetch(:include_restricted, "1") == "1" },
               label: "Include restricted-access oral history transcripts",
               hint: "Restricted-access transcripts require a request and approval process to access complete transcripts"
       %>
