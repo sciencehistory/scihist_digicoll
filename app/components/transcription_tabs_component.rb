@@ -26,14 +26,13 @@ class TranscriptionTabsComponent < ApplicationComponent
     texts_by_accessor[:transcription]
   end
 
-  def handwriting_transcription_texts
-    texts_by_accessor.fetch(:handwriting_transcription, [])
-  end
-
   def translation_texts
     texts_by_accessor[:english_translation]
   end
 
+  def handwriting_transcription_texts
+    texts_by_accessor.fetch(:handwriting_transcription, [])
+  end
 
   private
 
