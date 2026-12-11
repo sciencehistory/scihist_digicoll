@@ -86,13 +86,13 @@ class WorkImageShowComponent < ApplicationComponent
 
   def has_transcription_or_translation?
     # at least one 'english_translation' or 'transcription' -- or, if the
-    # gemini_htr_transcripts_feature_flag is on, 'handwriting_transcription' --
+    # gemini_htr_transcripts_feature_flag is on and staff haven't hidden it, 'handwriting_transcription' --
     # that is not NULL and not empty string
     conditions = [
       "NULLIF(json_attributes ->> 'english_translation', '') is not null",
       "NULLIF(json_attributes ->> 'transcription', '') is not null"
     ]
-    if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag)
+    if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) && !work.suppress_handwriting_transcription_display
       conditions << "NULLIF(derived_metadata_jsonb ->> 'handwriting_transcription', '') is not null"
     end
 

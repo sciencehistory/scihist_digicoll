@@ -465,6 +465,19 @@ describe WorkIndexer do
         end
       end
 
+      describe "hidden from the public by staff" do
+        let(:assets) do
+          [create(:asset, transcription: "human_1", handwriting_transcription: "htr_1", position: 1, published: true)]
+        end
+        let(:language_test_work) do
+          create(:public_work, language: ['English'], members: assets, suppress_handwriting_transcription_display: true)
+        end
+
+        it "indexes only the transcription by a person" do
+          expect(english).to eq(["human_1"])
+        end
+      end
+
       describe "with unpublished assets" do
         let(:assets) do
           [create(:asset, handwriting_transcription: "htr_1", position: 1, published: false)]

@@ -130,6 +130,19 @@ describe WorkImageShowComponent, type: :component do
       it "counts a handwriting transcription" do
         expect(component.has_transcription_or_translation?).to be true
       end
+
+      describe "but the transcription hidden from the public" do
+        let(:work) do
+          create(:public_work,
+            members: [create(:asset_with_faked_file, handwriting_transcription: "some handwriting")],
+            suppress_handwriting_transcription_display: true
+          )
+        end
+
+        it "ignores the handwriting transcription" do
+          expect(component.has_transcription_or_translation?).to be false
+        end
+      end
     end
 
     describe "with the feature flag off" do

@@ -10,6 +10,9 @@
 #   with a fresh one, removing any existing transcription first. Toggling the mode away from
 #   handwriting and back in the work form has the same effect, but takes two saves and does
 #   nothing if the second save happens before the first background job has run.
+#
+# * suppress_display / unsuppress_display: hide the transcription from the public (the work
+#   page and search) without deleting it, and show it again. Saving the work reindexes it.
 class Admin::HandwritingTranscriptionController < AdminController
   before_action :set_work
   before_action :check_feature_flag
@@ -46,6 +49,18 @@ class Admin::HandwritingTranscriptionController < AdminController
       "Could not delete handwriting transcript for work #{@work.friendlier_id}: #{e.class}: #{e.message}\n#{e.backtrace&.first(10)&.join("\n")}"
     )
     redirect_to_work(flash: { error: "We were unable to delete the transcript. Please check the logs for more information." })
+  end
+
+  # POST /admin/works/:id/suppress_handwriting_transcription_display
+  def suppress_display
+    @work.update!(suppress_handwriting_transcription_display: true)
+    redirect_to_work(flash: { notice: "The transcript is now hidden from the public." })
+  end
+
+  # DELETE /admin/works/:id/suppress_handwriting_transcription_display
+  def unsuppress_display
+    @work.update!(suppress_handwriting_transcription_display: false)
+    redirect_to_work(flash: { notice: "The transcript is now shown to the public." })
   end
 
   private

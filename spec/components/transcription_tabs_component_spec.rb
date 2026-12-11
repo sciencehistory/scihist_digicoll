@@ -44,6 +44,18 @@ describe TranscriptionTabsComponent, type: :component do
     end
   end
 
+  describe "with the handwriting transcription hidden from the public" do
+    let(:work) { create(:public_work, members: members, suppress_handwriting_transcription_display: true) }
+
+    it "has no AI Transcription tab, but still shows the transcription by a person" do
+      render_tabs
+
+      expect(page).to have_link("Transcription", exact: true)
+      expect(page).not_to have_link("AI Transcription")
+      expect(page).not_to have_css("#handwriting-transcription")
+    end
+  end
+
   describe "with the feature flag off" do
     let(:feature_flag) { false }
 
