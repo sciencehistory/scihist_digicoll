@@ -1,15 +1,12 @@
 class OralHistoryAiConversationController < ApplicationController
   # empty question form
   def new
-    authorize! :create, OralHistory::AiConversation
     # for now maybe we're not showing counts at all actually.
     #@immediate_or_automatic_count = OralHistory::CategoryWithChunksCount.new(category: :immediate_or_automatic).fetch_count
     #@all_count = OralHistory::CategoryWithChunksCount.new(category: :all).fetch_count
   end
 
   def create
-    authorize! :create, OralHistory::AiConversation
-
     # convert include_restricted to an access limit; empty access limit means searching everything.
     include_restricted = params["include_restricted"] == "1"
     search_params = { "access_limit" => (include_restricted ? nil : 'immediate_or_automatic')}
@@ -21,8 +18,7 @@ class OralHistoryAiConversationController < ApplicationController
 
   # See your question and possibly answer if it's complete!
   def show
-    @conversation = OralHistory::AiConversation.find_by_external_id(params.require(:id))
-    authorize! :read, @conversation
+    @conversation = OralHistory::AiConversation.find_by_external_id!(params.require(:id))
   end
 
   # hacky way to deliver partial HTML for our thing that should prob be
