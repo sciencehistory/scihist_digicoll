@@ -38,6 +38,7 @@ describe OralHistoryAiConversationController, type: :controller do
       it "restricts to immediate_or_automatic without include_restricted" do
         get :create, params: { q: question, include_restricted: "0" }
         expect(OralHistory::AiConversation.last.search_params['access_limit']).to eq "immediate_or_automatic"
+        expect(session[OralHistory::AiConversationFormComponent::INCLUDE_RESTRICTED_SESSION_KEY]).to eq false
       end
     end
   end
