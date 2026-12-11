@@ -72,7 +72,7 @@ describe OralHistorySessionsController, type: :controller, queue_adapter: :inlin
         expect(controller.current_patron).to be nil
 
         expect(response).to redirect_to(new_oral_history_session_path)
-        expect(flash[:auto_link_message]).to eq "Sorry, your link has expired or is not valid. Please enter your email, and we'll send you a new one."
+        expect(flash[:auto_link_message]).to eq "Sorry, your link has expired or is not valid. Please enter your email, and we'll send you a new sign-in code."
       end
     end
   end

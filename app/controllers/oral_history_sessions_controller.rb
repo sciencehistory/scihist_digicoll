@@ -23,7 +23,7 @@ class OralHistorySessionsController < ApplicationController
       sign_in_patron_and_redirect(patron)
     else
       # invalid/expired/missing token
-      redirect_to new_oral_history_session_path, flash: { auto_link_message: "Sorry, your link has expired or is not valid. Please enter your email, and we'll send you a new one."}
+      redirect_to new_oral_history_session_path, flash: { auto_link_message: "Sorry, your link has expired or is not valid. Please enter your email, and we'll send you a new sign-in code."}
     end
   end
 
@@ -87,7 +87,7 @@ class OralHistorySessionsController < ApplicationController
       return
     end
 
-    redirect_to helpers.root_path, :flash => { :success => "You have been signed out of Oral Histories. You can sign in again from the link in any email we have sent you." }
+    redirect_to helpers.root_path, :flash => { :success => "You have been signed out of Oral Histories." }
   end
 
   private

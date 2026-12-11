@@ -1,6 +1,6 @@
 
 <div class="mb-4 text-page">
-  <h2 class="brand-alt-h2 mb-4">Get Oral Histories Sign-in Link</h2>
+  <h2 class="brand-alt-h2 mb-4">Patron Sign-in</h2>
 
   <% if flash[:auto_link_message] %>
     <p class="alert alert-danger">
@@ -9,14 +9,14 @@
     </p>
   <% end %>
 
-  <p>Please fill out your email address, and you will be emailed a sign-in link to access oral histories available to you, and to view the status of any oral history requests.</p>
+  <p>Enter your email address and we'll email you a sign-in code. Sign in to access oral histories available to you and check the status of any oral history requests.</p>
 
 
 
   <%= simple_form_for(:oral_history_session, url: oral_history_session_path, html: { class: "mb-4" }) do |f| %>
     <%= f.input :email, input_html: { name: "email" } %>
     <%= hidden_field_tag :return_to, safe_return_to(params[:return_to]) %>
-    <%= f.submit "Send me a sign-in link", class: "btn btn-brand-main" %>
+    <%= f.submit "Email me a sign-in code", class: "btn btn-brand-main" %>
   <% end %>
 
   <p>
