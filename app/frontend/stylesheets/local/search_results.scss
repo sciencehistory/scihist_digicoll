@@ -103,8 +103,17 @@
   // to try to make search results line up horizontally, we have to override
   // some BL things, and match blacklight .facets-header so it lines up
   padding-top: 0.5rem;
-  padding-bottom: 1rem;
-  margin-bottom: 0;
+  // !important to beat BL's pb-3 mb-3 utility classes on this element
+  // about 1rem to match sidebar: .facets-header padding-block .5rem + h2 margin-bottom .5rem,
+  // nudged 2px smaller by eye: not sure why, but makes a better match with sidebar
+  padding-bottom: calc(1rem - 2px) !important;
+  margin-bottom: 0 !important;
+
+  // wider space when collapsed with no sidebar, to match the space above: #sidebar .625rem +
+  // .facets 1rem + our padding-top .5rem
+  @include media-breakpoint-down($layout-expand-up) {
+    padding-bottom: 2.125rem !important;
+  }
 
   //flexbox works a lot better than float here
   display: flex;
