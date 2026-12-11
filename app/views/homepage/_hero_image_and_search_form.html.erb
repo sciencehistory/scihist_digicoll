@@ -7,7 +7,7 @@
             <div class="search-container g-0">
                 <div class="digital-description">
                     <h1>Digital Collections</h1>
-                    <p class="blurb">Search <%= number_with_delimiter(Kithe::Model.where(:published => true, :type => ['Work', 'Collection']).count) %> of our digitized items: artifacts, photographs, advertisements, letters, rare books, oral histories, and more.
+                    <p class="blurb">Search <%= number_with_delimiter(published_items_count) %> of our digitized items: artifacts, photographs, advertisements, letters, rare books, oral histories, and more.
                 </div>
                 <div class="search-callouts">
                   <%= render partial: 'application/search_form' %>
