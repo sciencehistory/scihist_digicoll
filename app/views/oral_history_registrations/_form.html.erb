@@ -69,7 +69,7 @@
     <%# JS sets to current page URL with #fragment, so after confirmation we return to the same spot %>
     <%= hidden_field_tag :return_to, work_path(@work.friendlier_id), data: { set_current_url: true } %>
 
-    <%= render "turnstile_form_protection" %>
+    <%= render TurnstileFormProtectionComponent.new %>
 
     <div class="form-actions mt-3 d-flex justify-content-end">
       <%= link_to "Cancel", work_path(@work.friendlier_id), class: "btn btn-brand-secondary me-3", data: { bl_dismiss: "modal" } %>
