@@ -105,7 +105,7 @@ describe CitableAttributes do
       describe "all sorts of dates" do
         {
           'Backus, Standish, 1910-1989' => {family: "Backus", given: "Standish"},
-          "Van Sompel, Pieter 1600?-1643?" => {family: "Van Sompel", given: "Pieter"}, # from work id qj72p783g
+          "Van Sompel, Pieter 1600?-1643?" => {family: "Sompel", given: "Pieter", "non-dropping-particle": "Van"}, # from work id qj72p783g
           "Antonius, Wilhelm, -1611" => {family: "Antonius", given: "Wilhelm"}, # from work id vd66vz91p
           "Ramelli, Agostino, 1531-approximately 1600" => {family: "Ramelli", given: "Agostino"},
           "Siemienowicz, Kazimierz, -1651?" => {family: "Siemienowicz", given: "Kazimierz"},
