@@ -184,6 +184,11 @@ class OralHistoryContent < ApplicationRecord
     @has_ohms_index ||= ohms_xml&.index_points&.present?
   end
 
+  # OHMS transcript or index, or PDF-extracted transcript with timestamps
+  def has_synchronized_transcript?
+    has_ohms_transcript? || has_ohms_index? || !!extracted_paragraph_container&.has_timestamps?
+  end
+
   def combined_audio_derivatives_job_status=(value)
     super
     self.combined_audio_derivatives_job_status_changed_at = DateTime.now
