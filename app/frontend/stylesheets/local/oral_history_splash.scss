@@ -38,59 +38,8 @@
     }
   }
 
-  .collection-search-form {
-    $tab-padding-y: map-get($spacers, 4);
-    $tab-padding-x: map-get($spacers, 3);
-
+  .oh-search-tabs {
     margin: 2rem 0;
-
-    // selected tab opens into white content; unselected is a raised outlined button
-    .nav-tabs {
-      --bs-nav-tabs-border-color: transparent;
-      --bs-nav-tabs-link-active-color: #{$body-color};
-      --bs-nav-tabs-link-active-bg: white;
-      --bs-nav-tabs-link-active-border-color: white;
-      gap: map-get($spacers, 1);
-      align-items: flex-start;
-
-      // selected tab extends lower, leaving unselected raised off the content
-      .nav-link.active {
-        padding-bottom: calc(var(--bs-nav-link-padding-y) + #{map-get($spacers, 1)});
-      }
-
-      // yellow outline, the band's link color, fills yellow on hover
-      .nav-link:not(.active) {
-        color: $shi-yellow;
-        background-color: transparent;
-        border-color: $shi-yellow;
-
-        &:hover, &:focus {
-          color: $shi-blackish;
-          background-color: $shi-yellow;
-        }
-      }
-    }
-
-    .tab-content {
-      color: $body-color;
-      background-color: white;
-      padding: $tab-padding-y $tab-padding-x;
-
-      // like .modal-flush-alert-bottom: closing "how it works" and beta alert run flush to panel edges
-      details.ai-conversation-help, .alert:last-child {
-        margin-left: -$tab-padding-x;
-        margin-right: -$tab-padding-x;
-        padding: $alert-padding-y $alert-padding-x;
-        border-width: var(--bs-border-width) 0 0;
-        border-radius: 0;
-      }
-      details.ai-conversation-help {
-        margin-bottom: 0 !important; // beats .mb-3 it @extends
-      }
-      .alert:last-child {
-        margin-bottom: -$tab-padding-y;
-      }
-    }
   }
 
   // collapsed: wide banner above text
