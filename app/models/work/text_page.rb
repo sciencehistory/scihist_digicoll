@@ -23,6 +23,7 @@ class Work
     # @return [Hash{Symbol => Array<TextPage>}] for each accessor, the pages that have that
     #   text, in order; empty if none do.
     def self.compile(members_scope, accessors:)
+      # SQL for the columns we want to pluck
       text_columns = accessors.collect do |accessor|
         attr_def = Asset.attr_json_registry.fetch(accessor)
         Arel.sql("#{Asset.connection.quote_column_name(attr_def.container_attribute)} ->> #{Asset.connection.quote(attr_def.store_key)}")
