@@ -138,9 +138,6 @@ class OralHistoryContent < ApplicationRecord
   # scopes for finding certain kinds of OH's. We add ".distinct" to them all to make them all composable,
   # even though really only needed for available_immediate, does not hurt.
 
-  # has ohms, non-empty ohms text. Could be legacy or new
-  scope :with_ohms, -> { where.not(ohms_xml_text: [nil, ""]).distinct }
-
   # note that rails enum for `availability_mode` above gives us scopes for
   # availability_direct availability_automatic_request, availability_reviewed_request
   # availability_embargoed
@@ -185,6 +182,11 @@ class OralHistoryContent < ApplicationRecord
 
   def has_ohms_index?
     @has_ohms_index ||= ohms_xml&.index_points&.present?
+  end
+
+  # OHMS transcript or index, or PDF-extracted transcript with timestamps
+  def has_synchronized_transcript?
+    has_ohms_transcript? || has_ohms_index? || !!extracted_paragraph_container&.has_timestamps?
   end
 
   def combined_audio_derivatives_job_status=(value)
