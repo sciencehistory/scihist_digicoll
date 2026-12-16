@@ -23,23 +23,35 @@ class Work
     # @return [Hash{Symbol => Array<TextPage>}] for each accessor, the pages that have that
     #   text, in order; empty if none do.
     def self.compile(members_scope, accessors:)
-      # SQL for the columns we want to pluck
+      # Array of SQL for the text columns we want to pluck
       text_columns = accessors.collect do |accessor|
-        attr_def = Asset.attr_json_registry.fetch(accessor)
-        Arel.sql("#{Asset.connection.quote_column_name(attr_def.container_attribute)} ->> #{Asset.connection.quote(attr_def.store_key)}")
+        attr_def            = Asset.attr_json_registry.fetch(accessor)
+        container_attribute = Asset.connection.quote_column_name(attr_def.container_attribute)
+        store_key           = Asset.connection.quote(attr_def.store_key)
+        column_label        = Asset.connection.quote_column_name(accessor)
+        Arel.sql("#{container_attribute} ->> #{store_key} as #{column_label}")
       end
 
       # A scope with `includes` turns pluck into an eager-loading join, which would make
       # our columns ambiguous, so remove it.
       rows = members_scope.except(:includes).pluck(:friendlier_id, *text_columns)
 
-      accessors.each_with_index.to_h do |accessor, column_index|
-        pages = rows.each_with_index.filter_map do |(friendlier_id, *texts), i|
-          text = texts[column_index]
-          TextPage.new(friendlier_id: friendlier_id, image_number: i+1, text: text) if text.present?
+      # Start the hash with an empty array for every accessor.
+      pages_by_accessor = accessors.index_with { [] }
+
+      # Starting at image_number 1, for each page
+      rows.each.with_index(1) do |row, image_number|
+        friendlier_id, *texts = row
+
+        # File each page's text under its accessor
+        accessors.zip(texts).each do |accessor, text|
+          next if text.blank?
+          pages_by_accessor[accessor] << TextPage.new(friendlier_id: friendlier_id, image_number: image_number, text: text)
         end
-        [accessor, pages]
+
       end
+
+      pages_by_accessor
     end
 
     def initialize(friendlier_id:, image_number:, text:)
