@@ -162,6 +162,28 @@ describe WorkIndexer do
           expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Synchronized audio", "Transcript"])
         end
       end
+
+      describe "with timestamped extracted paragraph container" do
+        let(:work) { build(:oral_history_work, :with_extracted_paragraph_container, format: ['text', 'sound']) }
+
+        it "has synchronized audio" do
+          output_hash = WorkIndexer.new.map_record(work)
+          expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Synchronized audio", "Transcript"])
+        end
+      end
+
+      describe "with extracted paragraph container without timestamps" do
+        let(:work) do
+          build(:oral_history_work, :with_extracted_paragraph_container, format: ['text', 'sound']).tap do |w|
+            w.oral_history_content.extracted_paragraph_container.paragraphs.each { |p| p.included_timestamps = [] }
+          end
+        end
+
+        it "does not have synchronized audio" do
+          output_hash = WorkIndexer.new.map_record(work)
+          expect(output_hash["oh_feature_facet"]).to match_array(["Audio recording", "Transcript"])
+        end
+      end
     end
   end
 
@@ -462,6 +484,19 @@ describe WorkIndexer do
 
         it "indexes both" do
           expect(english).to eq(["human_1", "htr_1"])
+        end
+      end
+
+      describe "hidden from the public by staff" do
+        let(:assets) do
+          [create(:asset, transcription: "human_1", handwriting_transcription: "htr_1", position: 1, published: true)]
+        end
+        let(:language_test_work) do
+          create(:public_work, language: ['English'], members: assets, suppress_handwriting_transcription_display: true)
+        end
+
+        it "indexes only the transcription by a person" do
+          expect(english).to eq(["human_1"])
         end
       end
 

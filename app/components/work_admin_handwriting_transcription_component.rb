@@ -1,7 +1,7 @@
 # On the admin work page's text extraction tab, shows the status of the work's Gemini
 # handwriting transcription request, with buttons for the less frequent actions that
 # Admin::HandwritingTranscriptionController handles: replacing a finished request with a
-# new one, and deleting the transcription.
+# new one, deleting the transcription, and hiding it from (or showing it to) the public.
 #
 # Only shown when the gemini_htr_transcripts_feature_flag is on, and the work is in
 # handwriting transcription mode or still has a request.
@@ -59,6 +59,12 @@ class WorkAdminHandwritingTranscriptionComponent < ApplicationComponent
   # to another mode has its transcription removed by WorkTranscriptionCreatorRemover.)
   def offer_delete?
     work.handwriting_transcription_mode? && transcription_request&.finished?
+  end
+
+  # Hiding only makes sense once there's a transcript; but once hidden, always offer to show it again.
+  def offer_suppression_toggle?
+    (work.handwriting_transcription_mode? && transcription_request&.success?) ||
+      work.suppress_handwriting_transcription_display
   end
 
   # Replacing a successful transcription throws it away, and costs money.

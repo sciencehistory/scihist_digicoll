@@ -73,12 +73,14 @@ module CollectionShowControllers
 
     # If we have no query params (url after `?`) at all, we just show
     # a splash page, not search results. Even an empty search query is
-    # enough to show search results too.
+    # enough to show search results too. BUT Params Blacklight doesn't know about
+    # (eg analytics `_gl`, `utm_*` added by outside links) are ignored -- we
+    # use Blacklight's SearchState to identify known params present.
     #
-    # We may still be doing a behind-the-scenes search for splash_page_only,
-    # to get facet counts to display next to canned queries.
+    # We still do a behind-the-scenes search (rows=0) in splash mode, to get
+    # facet counts to display next to canned queries.
     def splash_page_only?
-      request.query_parameters.blank?
+      Blacklight::SearchState.new(ActionController::Parameters.new(request.query_parameters), self.class.blacklight_config, self).to_h.blank?
     end
     helper_method :splash_page_only?
 

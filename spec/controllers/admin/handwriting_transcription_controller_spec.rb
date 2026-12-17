@@ -73,6 +73,37 @@ RSpec.describe Admin::HandwritingTranscriptionController, logged_in_user: :edito
     end
   end
 
+  describe "#suppress_display" do
+    it "hides the transcript from the public, leaving it in place, and redirects" do
+      post :suppress_display, params: { id: work.friendlier_id }
+
+      expect(work.reload.suppress_handwriting_transcription_display).to be true
+      expect(asset.reload.handwriting_transcription).to eq "some handwriting"
+      expect(response).to redirect_to(redirect_path)
+      expect(flash[:notice]).to eq("The transcript is now hidden from the public.")
+    end
+
+    describe "as a staff viewer, who can't edit works", logged_in_user: :staff_viewer do
+      it "refuses" do
+        post :suppress_display, params: { id: work.friendlier_id }
+
+        expect(work.reload.suppress_handwriting_transcription_display).to be_falsey
+      end
+    end
+  end
+
+  describe "#unsuppress_display" do
+    before { work.update!(suppress_handwriting_transcription_display: true) }
+
+    it "shows the transcript to the public again, and redirects" do
+      delete :unsuppress_display, params: { id: work.friendlier_id }
+
+      expect(work.reload.suppress_handwriting_transcription_display).to be false
+      expect(response).to redirect_to(redirect_path)
+      expect(flash[:notice]).to eq("The transcript is now shown to the public.")
+    end
+  end
+
   describe "#delete_transcription" do
     def do_request
       delete :delete_transcription, params: { id: work.friendlier_id }

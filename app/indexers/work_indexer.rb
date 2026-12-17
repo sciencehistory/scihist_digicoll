@@ -135,13 +135,13 @@ class WorkIndexer < Kithe::Indexer
     # don't currently have architecture to efficiently access whether there are actually any
     # children of audio type, so we just count on 'format' being set appropriately.
     #
-    # For OHMS transcript, we can actually check directly.
+    # For synchronized transcript (OHMS, or timestamped PDF extraction), we can check directly.
     to_field "oh_feature_facet" do |rec, acc|
       if rec.is_oral_history?
         acc << "Audio recording" if rec.format&.include?("sound")
         acc << "Transcript" if rec.format&.include?("text")
 
-        if rec.oral_history_content && (rec.oral_history_content.has_ohms_transcript?  || rec.oral_history_content.has_ohms_index?)
+        if rec.oral_history_content&.has_synchronized_transcript?
           acc << "Synchronized audio"
         end
       end
@@ -213,7 +213,7 @@ class WorkIndexer < Kithe::Indexer
       # Manual transcription, OCR, ASR, whatever
       if rec.language == ['English']
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat (rec.suppress_handwriting_transcription_display ? [] :  get_string_from_each_published_member(rec, :handwriting_transcription))
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end
@@ -230,7 +230,7 @@ class WorkIndexer < Kithe::Indexer
       if rec.language == ['German']
         # Index the transcription and OCR here if the work is entirely in German.
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat (rec.suppress_handwriting_transcription_display ? [] :  get_string_from_each_published_member(rec, :handwriting_transcription))
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end
@@ -243,7 +243,7 @@ class WorkIndexer < Kithe::Indexer
       entirely_in_german  = (rec.language == ['German'])
       unless entirely_in_english || entirely_in_german
         acc.concat get_string_from_each_published_member(rec, :transcription)
-        acc.concat get_string_from_each_published_member(rec, :handwriting_transcription)
+        acc.concat (rec.suppress_handwriting_transcription_display ? [] :  get_string_from_each_published_member(rec, :handwriting_transcription))
         acc.concat get_string_from_each_published_member(rec, :hocr).map { |hocr| ocr_text(hocr) }
         acc.concat get_webvtt(rec)
       end

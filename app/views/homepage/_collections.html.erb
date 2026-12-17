@@ -15,7 +15,7 @@
         <div class="title">Archives</div>
       <% end %>
 
-      <%= link_to collections_path(department_filter: "center-for-oral-history"), class: "collection" do %>
+      <%= link_to oral_histories_collection_path, class: "collection" do %>
         <%= image_tag "homepage/OralHistory1.jpg", loading: "lazy", srcset: {"homepage/OralHistory1.jpg" => "1x", "homepage/OralHistory1-2X.jpg" => "2x" }, alt: "" %>
         <div class="title">Oral History</div>
       <% end %>

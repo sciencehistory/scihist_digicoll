@@ -104,6 +104,10 @@ class Work < Kithe::Work
   validates :text_extraction_mode, inclusion: { in: ["ocr", "pdf_extraction", "handwriting_transcription"], allow_nil: true }
   normalizes :text_extraction_mode, with: -> text_extraction { text_extraction.presence }
 
+  # Staff can hide a work's handwriting transcription from the public -- both from the
+  # work page and from search -- without deleting it. See Admin::HandwritingTranscriptionController.
+  attr_json :suppress_handwriting_transcription_display, :boolean
+
 
 
   # filter out empty strings, makes our forms easier, with the way checkbox

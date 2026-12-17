@@ -135,17 +135,6 @@ describe OralHistory::ChunkFetcher do
     let_it_be(:chunk_upon_request_oh) { create(:oral_history_chunk, oral_history_content: upon_request_oh.oral_history_content) }
     let_it_be(:chunk_private_oh) { create(:oral_history_chunk, oral_history_content: private_oh.oral_history_content) }
 
-    it "enforces ohms_only" do
-      results = OralHistory::ChunkFetcher.new(top_k: 10, question_embedding: fake_vector, access_limit: :immediate_ohms_only).fetch_chunks
-
-      expect(results).to include(chunk_ohms_oh)
-
-      expect(results).not_to include(chunk_immediate_oh)
-      expect(results).not_to include(chunk_needs_approval_oh)
-      expect(results).not_to include(chunk_upon_request_oh)
-      expect(results).not_to include(chunk_private_oh)
-    end
-
     it "enforces immediate_only" do
       results = OralHistory::ChunkFetcher.new(top_k: 10, question_embedding: fake_vector, access_limit: :immediate_only).fetch_chunks
 

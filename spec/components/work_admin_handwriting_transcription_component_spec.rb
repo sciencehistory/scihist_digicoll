@@ -69,6 +69,7 @@ describe WorkAdminHandwritingTranscriptionComponent, type: :component, logged_in
       expect(page).not_to have_link("Go to transcript")
       expect(page).not_to have_link("Request a new transcript")
       expect(page).not_to have_link("Delete transcript")
+      expect(page).not_to have_link("Hide transcript from the public")
     end
   end
 
@@ -124,6 +125,35 @@ describe WorkAdminHandwritingTranscriptionComponent, type: :component, logged_in
       expect(delete_link["data-confirm"]).to match(/set the text extraction mode to none/)
     end
 
+    it "offers to hide the transcript from the public" do
+      render_inline described_class.new(work)
+
+      link = page.find_link("Hide transcript from the public")
+      expect(link["href"]).to eq("/admin/works/#{work.friendlier_id}/suppress_handwriting_transcription_display")
+      expect(link["data-method"]).to eq("post")
+      expect(page).not_to have_text("hidden from the public")
+    end
+
+    describe "already hidden from the public" do
+      let(:work) do
+        create(:work,
+          text_extraction_mode: text_extraction_mode,
+          handwriting_transcription_request: request_attributes,
+          suppress_handwriting_transcription_display: true
+        )
+      end
+
+      it "says so, and offers to show it again" do
+        render_inline described_class.new(work)
+
+        expect(page).to have_text("The transcript is hidden from the public")
+        link = page.find_link("Show transcript to the public")
+        expect(link["href"]).to eq("/admin/works/#{work.friendlier_id}/suppress_handwriting_transcription_display")
+        expect(link["data-method"]).to eq("delete")
+        expect(page).not_to have_link("Hide transcript from the public")
+      end
+    end
+
     describe "for a work that is no longer eligible" do
       let(:eligibility_problems) { ["no usable images were found"] }
 
@@ -157,6 +187,7 @@ describe WorkAdminHandwritingTranscriptionComponent, type: :component, logged_in
 
       expect(page).not_to have_link("Delete transcript")
       expect(page).not_to have_link("Request a new transcript")
+      expect(page).not_to have_link("Hide transcript from the public")
     end
   end
 

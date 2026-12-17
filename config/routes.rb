@@ -333,6 +333,8 @@ Rails.application.routes.draw do
 
         post "request_new_handwriting_transcription", to: "handwriting_transcription#request_new_transcription"
         delete "delete_handwriting_transcription", to: "handwriting_transcription#delete_transcription"
+        post "suppress_handwriting_transcription_display", to: "handwriting_transcription#suppress_display"
+        delete "suppress_handwriting_transcription_display", to: "handwriting_transcription#unsuppress_display"
       end
       collection do
         get 'batch_update', to: "works#batch_update_form"
