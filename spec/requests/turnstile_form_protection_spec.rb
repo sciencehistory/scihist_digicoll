@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe "Turnstile on patron registration and request forms", type: :request, queue_adapter: :test do
+describe "Turnstile on patron and OH AI forms", type: :request, queue_adapter: :test do
   let(:verify_url) { BotChallengePage::BotChallengePageController.bot_challenge_config.cf_turnstile_validation_url }
 
   around do |example|
@@ -94,6 +94,33 @@ describe "Turnstile on patron registration and request forms", type: :request, q
       expect {
         post request_oral_history_path, params: params.merge("cf-turnstile-response" => "good")
       }.to change { OralHistoryRequest.count }.by(1)
+    end
+  end
+
+  describe "OH AI question" do
+    let(:params) { { q: "Who talked about polymers?", include_restricted: "0" } }
+
+    it "form has turnstile placeholder" do
+      get new_oral_history_ai_conversation_path
+      expect(turnstile_placeholder["data-sitekey"]).to be_present
+    end
+
+    it "without passing turnstile, re-renders form and creates nothing" do
+      stub_verify(success: false)
+      expect {
+        post oral_history_ai_conversation_index_path, params: params.merge("cf-turnstile-response" => "bad")
+      }.not_to change { OralHistory::AiConversation.count }
+      expect(response).to have_http_status(200)
+      expect(response.body).to include(CGI.escapeHTML(TurnstileFormProtection::FAILED_MESSAGE))
+      expect(response.body).to include(params[:q])
+      expect(turnstile_placeholder).to be_present
+    end
+
+    it "with passing turnstile, creates conversation" do
+      stub_verify(success: true)
+      expect {
+        post oral_history_ai_conversation_index_path, params: params.merge("cf-turnstile-response" => "good")
+      }.to change { OralHistory::AiConversation.count }.by(1)
     end
   end
 end
