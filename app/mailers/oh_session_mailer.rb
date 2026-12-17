@@ -17,7 +17,7 @@ class OhSessionMailer < ApplicationMailer
     # https://postmarkapp.com/blog/magic-links
     headers["references"] = "Unique-#{SecureRandom.hex(20)}"
 
-    mail to: @patron.email, subject: "Your Science History Institute Oral Histories sign-in link"
+    mail to: @patron.email, subject: "#{@sign_in_code} is your Science History Institute sign-in code"
   end
 
   # Sent on registering for automatic_request oral histories; the link confirms the patron
@@ -31,7 +31,7 @@ class OhSessionMailer < ApplicationMailer
     # unique header so gmail doesn't thread (and hide) repeated sign-in emails, as in sign_in_email
     headers["references"] ="Unique-#{SecureRandom.hex(20)}"
 
-    mail to: @patron.email, subject: "Confirm your Science History Institute registration"
+    mail to: @patron.email, subject: "#{@sign_in_code} is your Science History Institute confirmation code"
   end
 
   def login_magic_link(return_to: nil)
