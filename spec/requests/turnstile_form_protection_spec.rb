@@ -100,20 +100,15 @@ describe "Turnstile on patron and OH AI forms", type: :request, queue_adapter: :
   describe "OH AI question" do
     let(:params) { { q: "Who talked about polymers?", include_restricted: "0" } }
 
-    it "form has turnstile placeholder" do
-      get new_oral_history_ai_conversation_path
-      expect(turnstile_placeholder["data-sitekey"]).to be_present
-    end
-
-    it "without passing turnstile, re-renders form and creates nothing" do
+    it "without passing turnstile, redirects back to form with values and creates nothing" do
       stub_verify(success: false)
       expect {
         post oral_history_ai_conversation_index_path, params: params.merge("cf-turnstile-response" => "bad")
       }.not_to change { OralHistory::AiConversation.count }
-      expect(response).to have_http_status(200)
-      expect(response.body).to include(CGI.escapeHTML(TurnstileFormProtection::FAILED_MESSAGE))
-      expect(response.body).to include(params[:q])
-      expect(turnstile_placeholder).to be_present
+      expect(response).to redirect_to(collection_path(ScihistDigicoll::Env.lookup!(:oral_history_collection_id), anchor: "tab=ai-search-tab-pane&anchor=collection-header"))
+      expect(flash[OralHistory::AiConversationFormComponent::FLASH_KEY]).to eq(
+        "q" => params[:q], "include_restricted" => params[:include_restricted], "error" => TurnstileFormProtection::FAILED_MESSAGE
+      )
     end
 
     it "with passing turnstile, creates conversation" do
