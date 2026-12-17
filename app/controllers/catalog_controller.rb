@@ -616,7 +616,7 @@ class CatalogController < ApplicationController
   # https://github.com/sciencehistory/scihist_digicoll/issues/201
   # https://github.com/sciencehistory/scihist_digicoll/issues/924
   def catch_bad_request_headers
-    if request.headers["accept"] == "application/json"
+    if request.format.json?
       render plain: "Invalid request header: we do not provide a JSON version of our search results.", status: 406
     end
   end
