@@ -4,12 +4,18 @@ module OralHistory
     # flash key controller sets on failed submit, hash with "q", "include_restricted", "error"
     FLASH_KEY = :ai_conversation_form
 
+    # remembers last submitted include_restricted choice as form default
+    INCLUDE_RESTRICTED_SESSION_KEY = :oh_ai_include_restricted
+
     def q
       flash_values["q"]
     end
 
+    # flash from failed submit, else remember last submitted choice, else true
     def include_restricted
-      flash_values.fetch("include_restricted", "1") == "1"
+      return flash_values["include_restricted"] == "1" if flash_values.key?("include_restricted")
+
+      helpers.session.fetch(INCLUDE_RESTRICTED_SESSION_KEY, true)
     end
 
     def error
