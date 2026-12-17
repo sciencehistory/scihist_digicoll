@@ -44,6 +44,15 @@ details.ai-conversation-help {
 
   h2 {
     color: $shi-red;
+    margin-top: 2rem; // first heading has .mt-0
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
   }
 }
 
