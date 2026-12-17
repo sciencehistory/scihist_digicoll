@@ -2,37 +2,56 @@
 # also including the actual content for Transcription, AI Transcription and Translation -- the
 # "Description" ccontent is  passed in as a content block!
 #
-#    render TranscriptionTabsComponent(work: work, members: already_fetched_members) do
+#    render TranscriptionTabsComponent(work: work, members_scope: ordered_members) do
 #       # description tab content
 #    end
 #
+# Texts are plucked straight from the database, so this works for any number of members.
 class TranscriptionTabsComponent < ApplicationComponent
-  attr_reader :work, :members
+  attr_reader :work, :members_scope
 
   # @param work [Work]
-  # @param members [Work,Asset] pass in already fetched to prevent a re-fetch
-  def initialize(work:,members:)
+  # @param members_scope [ActiveRecord::Relation] the work's members to show texts for, in order
+  def initialize(work:, members_scope:)
     @work = work
-    @members = members
+    @members_scope = members_scope
   end
 
   def transcription_texts
-    @transcription_texts ||= Work::TextPage.compile(members, accessor: :transcription)
+    texts_by_accessor[:transcription]
   end
 
-  # Empty unless the gemini_htr_transcripts_feature_flag is on, so the AI Transcription
-  # tab isn't shown to the public until we're ready; and empty if staff have hidden
-  # this work's transcription.
   def handwriting_transcription_texts
-    @handwriting_transcription_texts ||= if ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) &&
-                                            !work.suppress_handwriting_transcription_display
-      Work::TextPage.compile(members, accessor: :handwriting_transcription)
-    else
-      []
-    end
+    texts_by_accessor.fetch(:handwriting_transcription, [])
   end
 
   def translation_texts
-    @translation_texts ||= Work::TextPage.compile(members, accessor: :english_translation)
+    texts_by_accessor[:english_translation]
+  end
+
+
+  private
+
+
+  # We always want to show transcription and translation texts.
+  # Handwriting transcripts, though, are only fetched if:
+  #    the feature flag is turned on
+  #    this work is in handwriting transcription mode
+  #    the work has an existing handwriting transcription request present
+  #    a user has not suppressed the display of the handwriting transcription.
+  def fetch_handwriting_transcription_texts?
+    ScihistDigicoll::Env.lookup(:gemini_htr_transcripts_feature_flag) &&
+      work.handwriting_transcription_mode? &&
+      work.handwriting_transcription_request.present? &&
+      !work.suppress_handwriting_transcription_display
+  end
+
+  # Every kind of text the tabs might show, fetched in one query.
+  def texts_by_accessor
+    @texts_by_accessor ||= begin
+      accessors = [:transcription, :english_translation]
+      accessors << :handwriting_transcription if fetch_handwriting_transcription_texts?
+      Work::TextPage.compile(members_scope, accessors: accessors)
+    end
   end
 end
