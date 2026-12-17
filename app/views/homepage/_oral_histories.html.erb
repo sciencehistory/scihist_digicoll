@@ -1,0 +1,11 @@
+<div class="ribbon-section homepage-oral-histories">
+  <div class="title-div">
+    <h2>Oral History Collection</h2>
+
+    <p class="description">The <a href="https://www.sciencehistory.org/center-for-oral-history">Center for Oral History</a> develops and curates a growing collection of comprehensive, professionally conducted oral history interviews with those who contribute to scientific and engineering practices, from lab technicians and post-docs, to National Academy members and Nobel laureates. Our entire collection of <%= link_to "#{number_with_delimiter(oral_histories_count)} oral histories", oral_histories_collection_path(q: "") %> is searchable online; some histories require registration or permission to view fully.</p>
+  </div>
+
+  <div class="search-tabs-container">
+    <%= render OralHistory::SearchTabsComponent.new %>
+  </div>
+</div>
