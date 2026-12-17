@@ -1,0 +1,38 @@
+<div class="oh-search-tabs">
+  <ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="keyword-search-tab" data-bs-toggle="tab" data-bs-target="#keyword-search-tab-pane" type="button" role="tab" aria-controls="keyword-search-tab-pane" aria-selected="true">Keyword Search</button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="ai-search-tab" data-bs-toggle="tab" data-bs-target="#ai-search-tab-pane" type="button" role="tab" aria-controls="ai-search-tab-pane" aria-selected="false"><i class="fa fa-lightbulb-o me-1" aria-hidden="true"></i> AI-Assisted Search</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <div class="tab-pane active" id="keyword-search-tab-pane" role="tabpanel" aria-labelledby="keyword-search-tab">
+      <p class="small">Find all interviews that mention specific words or names in their transcripts or descriptions.</p>
+
+      <%= form_tag helpers.oral_histories_collection_path, method: :get do %>
+        <div class="input-group">
+          <%= search_field_tag :q, '', class: "q form-control",
+              id: "collectionQ",
+              autocomplete: "off",
+              placeholder: "Search interviews",
+              :"aria-label" => t('collection.search_form.search_field.label')
+          %>
+
+          <label class="visually-hidden" for="collectionQ"><%= t('collection.search_form.search_field.label') %></label>
+
+          <button type="submit" class="btn btn-brand-main" title="Search">
+            <%= t('blacklight.search.form.submit') %>
+          </button>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="tab-pane" id="ai-search-tab-pane" role="tabpanel" aria-labelledby="ai-search-tab">
+      <%= render OralHistory::AiConversationFormComponent.new %>
+    </div>
+  </div>
+</div>
