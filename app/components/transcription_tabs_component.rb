@@ -17,18 +17,22 @@ class TranscriptionTabsComponent < ApplicationComponent
     @members_scope = members_scope
   end
 
-  def transcription_texts
-    texts_by_accessor[:transcription]
+  # If false, there's nothing to put in the tabs, so no need to render this at all.
+  def any_texts?
+    transcription_texts.present? || handwriting_transcription_texts.present? || translation_texts.present?
   end
 
-  def handwriting_transcription_texts
-    texts_by_accessor.fetch(:handwriting_transcription, [])
+  def transcription_texts
+    texts_by_accessor[:transcription]
   end
 
   def translation_texts
     texts_by_accessor[:english_translation]
   end
 
+  def handwriting_transcription_texts
+    texts_by_accessor.fetch(:handwriting_transcription, [])
+  end
 
   private
 
