@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe OralHistoryAiConversationController, :logged_in_user, type: :controller do
+describe OralHistoryAiConversationController, type: :controller do
   describe "#new" do
     it "can render page" do
       get :new
@@ -33,11 +33,7 @@ describe OralHistoryAiConversationController, :logged_in_user, type: :controller
       end
     end
 
-    describe "as non-staff user" do
-      before do
-        sign_in FactoryBot.create(:basic_internal_user, email: "basic-internal@sciencehistory.org")
-      end
-
+    describe "include_restricted param" do
       it "has no access restrictions with include_restricted" do
         expect {
           get :create, params: { q: question, include_restricted: "1" }
