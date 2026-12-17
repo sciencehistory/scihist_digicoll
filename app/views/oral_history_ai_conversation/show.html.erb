@@ -36,7 +36,7 @@
   <%= render OralHistory::AiConversationDisplayComponent.new(@conversation)%>
 
   <details class="ai-conversation-help mt-5">
-    <summary class="text-link">Some technical details about how this tool works</summary>
+    <summary class="text-link">How this tool works and what it can do</summary>
 
     <div class="p-3">
       <%= render "technical_details" %>
@@ -45,6 +45,6 @@
 
   <div class="alert alert-warning">
      <i class="fa fa-flask me-2" aria-hidden="true"></i>
-    This is currently a <b>beta test</b> under active research & development, available only to internal Science History Institute users and invited guests.
+    This is an <b>experiment</b> we will continue to evaluate. If you have any questions or concerns, please <a href="mailto:<%= ScihistDigicoll::Env.lookup!(:admin_email) %>">email us</a> at <strong><%= ScihistDigicoll::Env.lookup!(:admin_email) %></strong>.
   </div>
 </div>
