@@ -115,7 +115,7 @@ gem 'kithe', "~> 2.19", ">= 2.19.1"
 gem "rqrcode", "~> 3.0"
 gem "chunky_png"
 
-gem "traject", ">= 3.5" # to include support for HTTP basic auth in Solr url
+gem "traject", ">= 4.0.0.pre1", "< 5"
 
 gem 'simple_form', "~> 5.0"
 
