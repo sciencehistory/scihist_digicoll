@@ -10,6 +10,11 @@
 class CollectionShowController < CatalogController
   before_action :collection, :check_auth
 
+  # Only first page is open to bots -- we need collection pages to be in google etc,
+  # but we don't need them to be able to iterate through all our pages on collection pages.
+  # This is additive to the other bot_challenge calls in CatalogController superclass.
+  bot_challenge only: :index, if: -> { params[:page].to_s.to_i > 1 }
+
   ORAL_HISTORY_DEPARTMENT_VALUE = "Center for Oral History"
 
   def index

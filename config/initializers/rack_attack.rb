@@ -26,10 +26,9 @@ RACK_ATTACK_THROTTLE_EXEMPT_IPS = ScihistDigicoll::Env.lookup(:main_office_ips) 
 # Rack-attack docs suggested averaging one request per second over
 # 5 minutes: limit: 300, period: 5.minutes
 #
-# But we're going to try a more generous 3 per second over
-# 1 minute instead.
+# We'll go with that for now.
 #
-Rack::Attack.throttle('req/ip', limit: 180, period: 1.minutes) do |req|
+Rack::Attack.throttle('req/ip', limit: 300, period: 5.minutes) do |req|
   # On heroku, we may be delivering assets via rack, I think.
   # We also try to exempt our "api" responses from rate limit, although
   # we still include them in tracking logging below.
