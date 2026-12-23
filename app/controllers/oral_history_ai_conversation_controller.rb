@@ -3,18 +3,16 @@ class OralHistoryAiConversationController < ApplicationController
   # so challenge should never be triggered by appropriate use
   bot_challenge only: [:show, :refresh]
 
-  # empty question form
-  def new
-    # for now maybe we're not showing counts at all actually.
-    #@immediate_or_automatic_count = OralHistory::CategoryWithChunksCount.new(category: :immediate_or_automatic).fetch_count
-    #@all_count = OralHistory::CategoryWithChunksCount.new(category: :all).fetch_count
-  end
-
   def create
     # form isn't bot-challenged, so require turnstile here unless challenge already passed
     unless TurnstileFormProtection.for(self).passed?
-      flash.now[:alert] = TurnstileFormProtection::FAILED_MESSAGE
-      render :new
+      # store in flash for form to re-display entry, with error message
+      flash[OralHistory::AiConversationFormComponent::FLASH_KEY] = {
+        "q" => params[:q],
+        "include_restricted" => params[:include_restricted],
+        "error" => TurnstileFormProtection::FAILED_MESSAGE
+      }
+      redirect_to helpers.oral_histories_collection_path(anchor: "tab=ai-search-tab-pane&anchor=collection-header")
       return
     end
 
