@@ -57,7 +57,7 @@ describe "Oral History patron registration", type: :request, queue_adapter: :tes
       expect(patron).not_to be_confirmed
 
       mail = ActionMailer::Base.deliveries.find { |m| m.to == [email] }
-      expect(mail.subject).to eq "Confirm your Science History Institute registration"
+      expect(mail.subject).to match /\A\d{6} is your Science History Institute confirmation code\z/
 
       get registration_link_from(mail)
       expect(response).to redirect_to(work_path(work.friendlier_id))
