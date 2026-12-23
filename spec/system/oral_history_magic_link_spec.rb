@@ -9,7 +9,7 @@ describe "Login with Oral Histories magic link", queue_adapter: :inline do
     visit new_oral_history_session_path
 
     fill_in :email, with: patron.email
-    click_on "Send me a sign-in link"
+    click_on "Email me a sign-in code"
 
     expect(page).to have_text("We've emailed a sign-in link and code to #{patron.email}.")
 
@@ -52,6 +52,6 @@ describe "Login with Oral Histories magic link", queue_adapter: :inline do
     expect(page).to have_text("You have been signed out")
     visit patron_account_path
     expect(page).not_to have_selector("h2", text: "Oral History Requests")
-    expect(page).to have_content("Please fill out your email address, and you will be emailed a sign-in link")
+    expect(page).to have_content("Enter your email address and we'll email you a sign-in code")
   end
 end
