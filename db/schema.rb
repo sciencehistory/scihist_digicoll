@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_16_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -220,6 +220,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_120000) do
     t.index ["leaf_representative_id"], name: "index_kithe_models_on_leaf_representative_id"
     t.index ["parent_id"], name: "index_kithe_models_on_parent_id"
     t.index ["representative_id"], name: "index_kithe_models_on_representative_id"
+    t.index ["type", "published", "updated_at"], name: "index_kithe_models_on_type_and_published_and_updated_at"
   end
 
   create_table "on_demand_derivatives", force: :cascade do |t|
