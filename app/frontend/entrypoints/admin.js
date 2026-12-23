@@ -6,8 +6,10 @@
 // includes things not compatible with IE11 -- we consider
 // it okay at present that management UI doesn't work on IE11, but we need public UI to.
 
-// browse_everything also has CSS, needs to come before our other local code cause others refer to it
-import "../browse_everything/browse_everything.js"
+// browse-everything's own CSS and JS. Needs to come before our other local code cause others refer to it.
+import "browse-everything/browse_everything.css"
+import "browse-everything"
+import "browse-everything/modal"
 
 import '../javascript/admin/member_sortable';
 import '../javascript/admin/simple_uppy_file_input';
