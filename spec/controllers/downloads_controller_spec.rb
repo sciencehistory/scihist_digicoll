@@ -245,6 +245,14 @@ describe DownloadsController do
       expect(response).to redirect_to(download_path("pdf", pdf_asset, disposition: :inline))
     end
 
+    describe "non-existing work ID" do
+      it "raises not found" do
+        expect {
+          get :transcript_pdf, params: { work_id: "no_such_id" }
+        }.to raise_error(ActiveRecord::RecordNotFound)
+      end
+    end
+
     describe "with no PDF attached" do
       let(:work) { create(:oral_history_work) }
 

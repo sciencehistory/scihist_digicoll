@@ -112,7 +112,7 @@ class DownloadsController < ApplicationController
   # a convenience so we can look this up at point of click, instead of in advance.
   # No access control needed because we just redirect and the redirected target has access control.
   def transcript_pdf
-    work = Work.find_by_friendlier_id(params[:work_id])
+    work = Work.find_by_friendlier_id!(params[:work_id])
     asset = work.members.find_by_role(:transcript)
 
     unless asset
