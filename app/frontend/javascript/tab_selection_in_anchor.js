@@ -15,19 +15,23 @@ domready(function() {
   // should we limit to only certain data tags instead of all bootstrap tab links?
   var anchor = new URLSearchParams(window.location.hash.replace(/^#/, '')).get("tab");
   if (anchor) {
-    bootstrap.Tab.getOrCreateInstance(
-      document.querySelector(`*[data-bs-toggle="tab"][href="#${anchor}"]`)
-    ).show();
+    var target = CSS.escape("#" + anchor);
+    var tabEl = document.querySelector(
+      `*[data-bs-toggle="tab"][href="${target}"], *[data-bs-toggle="tab"][data-bs-target="${target}"]`
+    );
+    if (tabEl) {
+      bootstrap.Tab.getOrCreateInstance(tabEl).show();
+    }
   }
 
   // when showing on a bootstrap tab, put the relevant ID in anchor,
   // without adding to browser history
   $(document).on("show.bs.tab", function(event) {
-    var anchorValues = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    var tabId = event.target.getAttribute("href").replace(/^#/,"")
+    var target = event.target.getAttribute("data-bs-target") || event.target.getAttribute("href");
+    if (!target) { return; }
 
-    anchorValues.set("tab", tabId);
+    var anchorValues = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    anchorValues.set("tab", target.replace(/^#/, ""));
     window.history.replaceState(undefined, undefined, "#" + anchorValues.toString());
   });
 });
-
