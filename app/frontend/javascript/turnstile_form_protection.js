@@ -40,6 +40,9 @@ function renderTurnstiles() {
 
       window.turnstile.render(el, {
         sitekey: el.dataset.sitekey,
+        // invisible unless Cloudflare needs user interaction; then add spacing around it
+        appearance: "interaction-only",
+        "before-interactive-callback": () => el.classList.add("my-3"),
         callback: () => setSubmitsDisabled(false),
         "expired-callback": () => setSubmitsDisabled(true),
         "error-callback": () => setSubmitsDisabled(false) // let server show its error message
