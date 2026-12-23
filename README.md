@@ -147,7 +147,7 @@ last-mile asset delivery and static images and fonts.
 * blacklight JS and CSS now comes from the [blacklight-frontend npm package](https://www.npmjs.com/package/blacklight-frontend). If you update the blacklight rubygem, you will have to manually make sure to remember to check if a new `blacklight_frontend` npm package is available and update with pnpm too! Letting these get out of sync could be disastrous, and is a somewhat confusing manual process.
   * note we also import selected blacklight.js files, instead of the whole package! This could require maintenance on upgrades. See `./frontend/javascript/blacklight_setup.js`
 
-* browse_everything is handled weirdly, with local copy and fork of browse everything assets, and a separte frontend loaded only on admin layout. See ./app/frontend/browse_everything/README.md
+* browse-everything JS and CSS comes from its npm package, loaded only on the admin layout, in ./app/frontend/entrypoints/admin.js. The package has to be the same version as the browse-everything gem, so update them together.
 
 * uppy (JS for fancy file upload func) is still being loaded in it's own separate script tag from remote CDN (see admin.html.erb layout). This is recommended against by the uppy docs, and we should transition to providing via webpacker and `import` statement, just including the parts of uppy we need, but haven't figured out how to do that yet (including uppy css)
 

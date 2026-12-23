@@ -10,6 +10,7 @@
     "blacklight-frontend": "9.0.0",
     "blacklight-range-limit": "9.2.0",
     "bootstrap": "^5.0.0",
+    "browse-everything": "github:samvera/browse-everything#accessibility_improvements",
     "domready": "^1.0.8",
     "font-awesome": "^4.7.0",
     "jquery": "^ 3.6.0",
